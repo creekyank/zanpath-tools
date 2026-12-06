@@ -2,7 +2,7 @@ import json, re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SLUGS = ['invoice', 'csv-cleaner', 'json-csv-sql', 'profit-roas', 'image-compressor', 'markdown-pdf', 'dev-toolbox', 'word-counter', 'password-hash', 'diff-checker']
+SLUGS = ['invoice', 'csv-cleaner', 'json-csv-sql', 'profit-roas', 'image-compressor', 'markdown-pdf', 'dev-toolbox', 'word-counter', 'password-hash', 'diff-checker', 'color-contrast', 'utm-builder', 'freelance-rate', 'sql-xml-formatter', 'time-tracker']
 
 class TestZanpathToolsPortal(unittest.TestCase):
     def test_homepage_and_seo_assets(self):

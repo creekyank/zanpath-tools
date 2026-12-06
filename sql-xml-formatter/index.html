@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline SQL, XML &amp; HTML Formatter / Minifier (Zero Upload) | 离线 SQL/XML/HTML 代码格式化</title>
+  <meta name="description" content="Format, beautify, and minify SQL queries, XML feeds, and HTML snippets 100% locally in your browser with zero server uploads. Safe for proprietary database queries and API configs.">
+  <meta name="keywords" content="offline sql formatter no upload, xml beautifier browser local, html formatter minifier offline, sql query pretty print privacy, 离线SQL格式化, XML代码美化工具">
+  <meta property="og:title" content="Offline SQL, XML &amp; HTML Formatter — Zero Uploads">
+  <meta property="og:description" content="Beautify or minify SQL, XML, and HTML 100% locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/sql-xml-formatter/">
+  <link rel="canonical" href="https://tools.zanpath.com/sql-xml-formatter/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #334155; background:var(--panel); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    .panes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:780px) { .panes { grid-template-columns:1fr; } }
+    textarea { width:100%; min-height:340px; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:10px; padding:12px; font-family:Consolas,Menlo,monospace; font-size:12.5px; line-height:1.55; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Offline SQL, XML & HTML Formatter", "url": "https://tools.zanpath.com/sql-xml-formatter/", "description": "Pretty-print or minify SQL queries, XML feeds, and HTML snippets locally in your browser without exposing proprietary database schemas to online tools.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to paste production SQL queries here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Formatting runs 100% locally inside JavaScript with zero server requests."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 15 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline SQL, XML &amp; HTML Formatter &amp; Minifier</h1>
+        <div class="sub">100% Local Browser Code Beautifier · Safe for Production Database Queries &amp; Configs</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="bar">
+      <button class="btn btn-primary" onclick="fmtSql()">Format SQL</button>
+      <button class="btn" onclick="minifyCode()">Minify SQL/Code</button>
+      <button class="btn btn-primary" onclick="fmtXml()">Format XML / HTML</button>
+      <button class="btn" onclick="loadSample('sql')">Sample SQL</button>
+      <button class="btn" onclick="loadSample('xml')">Sample XML</button>
+      <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('out').value||'')">Copy Output</button>
+    </div>
+
+    <div class="panes">
+      <textarea id="inp">select o.id, o.customer_email, sum(i.qty * i.unit_price) as total_usd from orders o left join order_items i on o.id = i.order_id where o.status = 'paid' and o.created_at >= '2026-01-01' group by o.id, o.customer_email order by total_usd desc limit 25;</textarea>
+      <textarea id="out" readonly placeholder="Formatted output appears here..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    function fmtSql() {
+      let s = document.getElementById("inp").value.replace(/\s+/g, " ").trim();
+      const clauses = ["SELECT","FROM","LEFT JOIN","RIGHT JOIN","INNER JOIN","OUTER JOIN","JOIN","WHERE","GROUP BY","HAVING","ORDER BY","LIMIT","OFFSET","UNION ALL","UNION","VALUES","SET","INSERT INTO","UPDATE","DELETE FROM"];
+      clauses.sort((a,b) => b.length - a.length);
+      for (const kw of clauses) {
+        const re = new RegExp("\\b" + kw.replace(/ /g, "\\s+") + "\\b", "gi");
+        s = s.replace(re, "\n" + kw);
+      }
+      s = s.replace(/\b(AND|OR)\b/gi, "\n  $1").replace(/,\s*/g, ",\n  ").trim();
+      document.getElementById("out").value = s;
+    }
+
+    function fmtXml() {
+      const raw = document.getElementById("inp").value.replace(/>\s+</g, "><").trim();
+      const tokens = raw.replace(/(>)(<)(\/*)/g, "$1\n$2$3").split("\n");
+      let pad = 0;
+      const lines = tokens.map(node => {
+        const t = node.trim();
+        let indent = 0;
+        if (t.match(/^<\/\w/)) pad = Math.max(0, pad - 1);
+        else if (t.match(/^<\w[^>]*[^\/]>$/) && !t.includes("</")) indent = 1;
+        const line = "  ".repeat(pad) + t;
+        pad += indent;
+        return line;
+      });
+      document.getElementById("out").value = lines.join("\n");
+    }
+
+    function minifyCode() {
+      document.getElementById("out").value = document.getElementById("inp").value.replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
+    }
+
+    function loadSample(t) {
+      if (t === "sql") {
+        document.getElementById("inp").value = "select id, email, amount_usd from payments where verified = 1 and amount_usd > 10 order by created_at desc limit 50;";
+        fmtSql();
+      } else {
+        document.getElementById("inp").value = "<invoice><number>INV-2026-01</number><client><name>Acme LLC</name><currency>USD</currency></client><total>150.00</total></invoice>";
+        fmtXml();
+      }
+    }
+    fmtSql();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Offline SQL, XML & HTML Formatter</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Is it safe to paste production SQL queries here?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. Formatting runs 100% locally inside JavaScript with zero server requests.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a> · <a href="/color-contrast/" style="color:#38bdf8;text-decoration:none;">Color Converter & WCAG Contrast Checker</a> · <a href="/utm-builder/" style="color:#38bdf8;text-decoration:none;">UTM Campaign Link Builder & CSV Exporter</a> · <a href="/freelance-rate/" style="color:#38bdf8;text-decoration:none;">Freelancer Hourly Rate & Project Quote Calculator</a> · <a href="/time-tracker/" style="color:#38bdf8;text-decoration:none;">Offline Freelancer Time Tracker & Billable Log</a>
+  </div>
+</section>
+
+</body>
+</html>

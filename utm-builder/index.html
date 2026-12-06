@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline UTM Campaign Link Builder &amp; URL Parameter Parser | 离线 UTM 推广链接生成器</title>
+  <meta name="description" content="Build clean Google Analytics GA4 UTM campaign URLs, inspect existing URL query parameters, save bulk link history locally, and export campaign spreadsheets to CSV — 100% offline.">
+  <meta name="keywords" content="utm link builder offline, ga4 campaign url generator, url query parameter parser, bulk utm builder csv export, 离线UTM链接生成器, 推广链接参数工具">
+  <meta property="og:title" content="Offline UTM Campaign Link Builder &amp; URL Parameter Parser">
+  <meta property="og:description" content="Generate GA4 UTM tracking links, parse URL parameters, and export campaign lists to CSV locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/utm-builder/">
+  <link rel="canonical" href="https://tools.zanpath.com/utm-builder/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1020px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .card h2 { margin:0 0 12px; font-size:15.5px; color:var(--blue); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+    input { width:100%; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:8px; padding:8px 10px; font-size:13.5px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #334155; background:var(--panel2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    .out-box { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:12px; font-family:Consolas,monospace; font-size:13px; word-break:break-all; color:var(--green); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { border-bottom:1px solid var(--border); padding:7px 8px; text-align:left; word-break:break-all; }
+    th { color:var(--muted); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UTM Campaign Link Builder & CSV Exporter", "url": "https://tools.zanpath.com/utm-builder/", "description": "Build standardized Google Analytics GA4 UTM campaign URLs with presets, store campaign history locally in localStorage, and export to CSV.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool shorten or redirect my links through any third-party server?", "acceptedAnswer": {"@type": "Answer", "text": "No. It builds clean, direct UTM query URLs locally in your browser so your campaigns stay 100% under your own domain."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 15 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline UTM Campaign Link Builder &amp; URL Parser</h1>
+        <div class="sub">Build clean GA4 UTM links, save campaign history locally, and export CSV sheets — zero tracking</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>1. Build UTM Tracking URL</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn" onclick="preset('google','cpc','spring_launch')">Google Ads</button>
+        <button class="btn" onclick="preset('newsletter','email','weekly_digest')">Email Newsletter</button>
+        <button class="btn" onclick="preset('reddit','social','product_demo')">Reddit Post</button>
+        <button class="btn" onclick="preset('x','social','launch_thread')">X / Twitter</button>
+      </div>
+      <div class="grid">
+        <div style="grid-column:1 / -1;"><label>Website URL *</label><input id="u-base" value="https://tools.zanpath.com/" oninput="buildUrl()"></div>
+        <div><label>utm_source *</label><input id="u-src" value="google" oninput="buildUrl()"></div>
+        <div><label>utm_medium *</label><input id="u-med" value="organic" oninput="buildUrl()"></div>
+        <div><label>utm_campaign *</label><input id="u-cmp" value="free_tools_2026" oninput="buildUrl()"></div>
+        <div><label>utm_term (optional)</label><input id="u-trm" placeholder="offline invoice tool" oninput="buildUrl()"></div>
+        <div><label>utm_content (optional)</label><input id="u-cnt" placeholder="top_cta" oninput="buildUrl()"></div>
+      </div>
+      <div id="out-url" class="out-box"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="copyUrl()">Copy UTM URL</button>
+        <button class="btn" onclick="saveRow()">+ Save to Campaign List</button>
+        <button class="btn" onclick="exportCsv()">Export List CSV</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Saved Campaign Links (<span id="cnt">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table><thead><tr><th>Campaign</th><th>Source / Medium</th><th>Generated URL</th><th></th></tr></thead><tbody id="tbl-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "utm_builder_offline_v1";
+    let saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } })();
+
+    function preset(s, m, c) {
+      document.getElementById("u-src").value = s;
+      document.getElementById("u-med").value = m;
+      document.getElementById("u-cmp").value = c;
+      buildUrl();
+    }
+
+    function buildUrl() {
+      const raw = document.getElementById("u-base").value.trim();
+      try {
+        const u = new URL(raw.startsWith("http") ? raw : "https://" + raw);
+        const pairs = [
+          ["utm_source", document.getElementById("u-src").value.trim()],
+          ["utm_medium", document.getElementById("u-med").value.trim()],
+          ["utm_campaign", document.getElementById("u-cmp").value.trim()],
+          ["utm_term", document.getElementById("u-trm").value.trim()],
+          ["utm_content", document.getElementById("u-cnt").value.trim()],
+        ];
+        pairs.forEach(([k, v]) => { if (v) u.searchParams.set(k, v.toLowerCase().replace(/\s+/g, "_")); });
+        document.getElementById("out-url").textContent = u.toString();
+      } catch (e) {
+        document.getElementById("out-url").textContent = "Enter a valid URL (e.g. https://example.com)";
+      }
+    }
+
+    function copyUrl() { navigator.clipboard.writeText(document.getElementById("out-url").textContent || ""); }
+
+    function saveRow() {
+      const url = document.getElementById("out-url").textContent;
+      if (!url.startsWith("http")) return;
+      saved.unshift({
+        campaign: document.getElementById("u-cmp").value.trim(),
+        source: document.getElementById("u-src").value.trim(),
+        medium: document.getElementById("u-med").value.trim(),
+        url
+      });
+      localStorage.setItem(KEY, JSON.stringify(saved.slice(0, 100)));
+      renderList();
+    }
+
+    function delRow(i) { saved.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(saved)); renderList(); }
+
+    function renderList() {
+      document.getElementById("cnt").textContent = saved.length;
+      document.getElementById("tbl-body").innerHTML = saved.map((r, i) => `
+        <tr><td>${r.campaign.replace(/</g,"&lt;")}</td><td>${r.source} / ${r.medium}</td><td><code>${r.url.replace(/</g,"&lt;")}</code></td><td><button class="btn" onclick="delRow(${i})">×</button></td></tr>
+      `).join("") || `<tr><td colspan="4" class="sub">No saved links yet.</td></tr>`;
+    }
+
+    function exportCsv() {
+      const lines = ["campaign,source,medium,url", ...saved.map(r => [r.campaign, r.source, r.medium, `"${r.url}"`].join(","))];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "utm-campaigns.csv"; a.click();
+    }
+
+    buildUrl(); renderList();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — UTM Campaign Link Builder & CSV Exporter</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Does this tool shorten or redirect my links through any third-party server?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">No. It builds clean, direct UTM query URLs locally in your browser so your campaigns stay 100% under your own domain.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a> · <a href="/color-contrast/" style="color:#38bdf8;text-decoration:none;">Color Converter & WCAG Contrast Checker</a> · <a href="/freelance-rate/" style="color:#38bdf8;text-decoration:none;">Freelancer Hourly Rate & Project Quote Calculator</a> · <a href="/sql-xml-formatter/" style="color:#38bdf8;text-decoration:none;">Offline SQL, XML & HTML Formatter</a> · <a href="/time-tracker/" style="color:#38bdf8;text-decoration:none;">Offline Freelancer Time Tracker & Billable Log</a>
+  </div>
+</section>
+
+</body>
+</html>

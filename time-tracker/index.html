@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Freelancer Time Tracker &amp; Billable Hours CSV Log | 离线自由职业者工时与计费记录器</title>
+  <meta name="description" content="Track freelance client tasks, billable hours, and hourly totals 100% offline in your browser with localStorage persistence and one-click CSV export for invoicing.">
+  <meta name="keywords" content="offline freelancer time tracker, billable hours calculator csv, simple client work timer no signup, 离线工时记录器, 自由职业者计费计时器">
+  <meta property="og:title" content="Offline Freelancer Time Tracker &amp; Billable Hours Log">
+  <meta property="og:description" content="Start/stop timer, compute billable amounts live, save locally, and export CSV for your client invoice.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/time-tracker/">
+  <link rel="canonical" href="https://tools.zanpath.com/time-tracker/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; --red:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:980px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .timer-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input { background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:8px; padding:8px 10px; font-size:13.5px; }
+    .clock { font-family:Consolas,monospace; font-size:28px; font-weight:900; color:var(--blue); min-width:130px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; border:1px solid #334155; background:var(--panel2); color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-stop { background:#dc2626; border-color:#ef4444; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:16px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .kpi .l { font-size:12px; color:var(--muted); }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--green); margin-top:2px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid var(--border); padding:8px 10px; text-align:left; }
+    th { color:var(--muted); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Offline Freelancer Time Tracker & Billable Log", "url": "https://tools.zanpath.com/time-tracker/", "description": "Track billable client sessions with a live stopwatch, compute hourly earnings automatically, persist entries in localStorage, and export CSV ready for invoicing.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I turn logged hours into a client invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Export your billable CSV and copy the line items directly into our free Bilingual Invoice & Quote Studio (/invoice/)."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 15 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline Freelancer Time Tracker &amp; Billable Log</h1>
+        <div class="sub">100% Local Browser Timer · Auto-saves in localStorage · Export Billable CSV straight to your Invoice</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/invoice/">Open Invoice Studio</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="timer-row">
+        <input id="t-task" style="flex:2;min-width:200px;" placeholder="Client / Task name (e.g. Acme CSV Automation)">
+        <input id="t-rate" type="number" step="1" value="65" style="width:95px;" title="Hourly Rate ($)">
+        <div class="clock" id="clock">00:00:00</div>
+        <button id="btn-start" class="btn btn-primary" onclick="startTimer()">▶ Start</button>
+        <button id="btn-stop" class="btn btn-stop" style="display:none;" onclick="stopTimer()">■ Stop &amp; Log</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="l">Logged Entries</div><div class="v" style="color:var(--blue);" id="k-cnt">0</div></div>
+      <div class="kpi"><div class="l">Total Billable Hours</div><div class="v" style="color:var(--blue);" id="k-hrs">0.00 h</div></div>
+      <div class="kpi"><div class="l">Total Billable Amount</div><div class="v" id="k-amt">$0.00</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <strong>Billable Time Entries</strong>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="exportCsv()">Export Billable CSV</button>
+          <a class="btn" href="https://ko-fi.com/s/dfa299eb13" target="_blank" rel="noopener">Invoice Pro Pack ($5+)</a>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table><thead><tr><th>Date</th><th>Client / Task</th><th>Duration</th><th>Rate ($/h)</th><th>Amount ($)</th><th></th></tr></thead><tbody id="log-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "freelancer_time_tracker_v1";
+    let entries = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } })();
+    let startedAt = null, tickId = null;
+
+    function fmtSec(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (startedAt) return;
+      startedAt = Date.now();
+      document.getElementById("btn-start").style.display = "none";
+      document.getElementById("btn-stop").style.display = "inline-flex";
+      tickId = setInterval(() => {
+        const sec = Math.floor((Date.now() - startedAt) / 1000);
+        document.getElementById("clock").textContent = fmtSec(sec);
+      }, 500);
+    }
+
+    function stopTimer() {
+      if (!startedAt) return;
+      clearInterval(tickId);
+      const sec = Math.max(60, Math.floor((Date.now() - startedAt) / 1000));
+      const hrs = Number((sec / 3600).toFixed(2));
+      const rate = parseFloat(document.getElementById("t-rate").value) || 0;
+      const task = document.getElementById("t-task").value.trim() || "Client Billable Session";
+      entries.unshift({ date: new Date().toISOString().slice(0, 10), task, sec, hrs, rate, amt: Number((hrs * rate).toFixed(2)) });
+      localStorage.setItem(KEY, JSON.stringify(entries));
+      startedAt = null;
+      document.getElementById("clock").textContent = "00:00:00";
+      document.getElementById("btn-start").style.display = "inline-flex";
+      document.getElementById("btn-stop").style.display = "none";
+      render();
+    }
+
+    function delEntry(i) { entries.splice(i, 1); localStorage.setItem(KEY, JSON.stringify(entries)); render(); }
+
+    function render() {
+      const totalHrs = entries.reduce((a, e) => a + e.hrs, 0);
+      const totalAmt = entries.reduce((a, e) => a + e.amt, 0);
+      document.getElementById("k-cnt").textContent = entries.length;
+      document.getElementById("k-hrs").textContent = totalHrs.toFixed(2) + " h";
+      document.getElementById("k-amt").textContent = "$" + totalAmt.toFixed(2);
+      document.getElementById("log-body").innerHTML = entries.map((e, i) => `
+        <tr><td>${e.date}</td><td>${e.task.replace(/</g,"&lt;")}</td><td>${e.hrs.toFixed(2)}h (${fmtSec(e.sec)})</td><td>$${e.rate.toFixed(2)}</td><td style="color:var(--green);font-weight:700;">$${e.amt.toFixed(2)}</td><td><button class="btn" onclick="delEntry(${i})">×</button></td></tr>
+      `).join("") || `<tr><td colspan="6" class="sub">No billable sessions logged yet. Click Start above to begin timing.</td></tr>`;
+    }
+
+    function exportCsv() {
+      const lines = ["date,task,hours,hourly_rate_usd,amount_usd", ...entries.map(e => [e.date, `"${e.task.replace(/"/g,'""')}"`, e.hrs, e.rate, e.amt].join(","))];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "billable-hours.csv"; a.click();
+    }
+    render();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Offline Freelancer Time Tracker & Billable Log</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">How do I turn logged hours into a client invoice?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Export your billable CSV and copy the line items directly into our free Bilingual Invoice & Quote Studio (/invoice/).</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a> · <a href="/color-contrast/" style="color:#38bdf8;text-decoration:none;">Color Converter & WCAG Contrast Checker</a> · <a href="/utm-builder/" style="color:#38bdf8;text-decoration:none;">UTM Campaign Link Builder & CSV Exporter</a> · <a href="/freelance-rate/" style="color:#38bdf8;text-decoration:none;">Freelancer Hourly Rate & Project Quote Calculator</a> · <a href="/sql-xml-formatter/" style="color:#38bdf8;text-decoration:none;">Offline SQL, XML & HTML Formatter</a>
+  </div>
+</section>
+
+</body>
+</html>

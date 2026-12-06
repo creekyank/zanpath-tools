@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Freelancer Hourly Rate &amp; Project Pricing Calculator | 自由职业者时薪与项目报价计算器</title>
+  <meta name="description" content="Calculate your real minimum freelance hourly rate, day rate, and fixed-price project quote after taxes, unpaid admin hours, vacation weeks, software overhead, and PayPal/Wise fees. 100% offline.">
+  <meta name="keywords" content="freelance hourly rate calculator, consultant day rate calculator, project pricing estimator offline, contractor salary to hourly rate, 自由职业者时薪计算器, 外包项目报价计算">
+  <meta property="og:title" content="Freelancer Hourly Rate &amp; Project Pricing Calculator (100% Offline)">
+  <meta property="og:description" content="Turn your target annual take-home income into exact hourly, daily, and fixed-project rates after tax &amp; overhead.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/freelance-rate/">
+  <link rel="canonical" href="https://tools.zanpath.com/freelance-rate/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1020px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .layout { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; margin-bottom:16px; }
+    @media (max-width:780px) { .layout { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .card h2 { margin:0 0 12px; font-size:15.5px; color:var(--blue); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+    input { width:100%; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:8px; padding:8px 10px; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpi { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .kpi .l { font-size:12px; color:var(--muted); }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--green); margin-top:3px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #334155; background:var(--panel2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelancer Hourly Rate & Project Quote Calculator", "url": "https://tools.zanpath.com/freelance-rate/", "description": "Turn your target annual take-home income into exact billable hourly rates, day rates, and 50%-deposit fixed project quotes after taxes, overhead, and PayPal/Wise fees.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my freelance hourly rate higher than a full-time salary divided by 2080?", "acceptedAnswer": {"@type": "Answer", "text": "Freelancers cover unpaid admin/sales hours, software overhead, payment fees, and taxes—often billing only 20–30 hours per week."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 15 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Freelancer Hourly Rate &amp; Project Pricing Calculator</h1>
+        <div class="sub">Calculate true billable hourly rate, day rate, and 50%-deposit project quotes after taxes &amp; non-billable time</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/invoice/">Create Quote PDF</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card">
+        <h2>1. Income &amp; Schedule Assumptions</h2>
+        <div class="grid">
+          <div><label>Target Annual Net Income ($)</label><input id="net-yr" type="number" value="75000" oninput="calc()"></div>
+          <div><label>Annual Business Overhead ($)</label><input id="overhead" type="number" value="4800" oninput="calc()"></div>
+          <div><label>Effective Tax Rate (%)</label><input id="tax" type="number" value="22" oninput="calc()"></div>
+          <div><label>Payment / FX Fees (%)</label><input id="fee" type="number" value="3.5" oninput="calc()"></div>
+          <div><label>Working Weeks / Year</label><input id="weeks" type="number" value="46" oninput="calc()"></div>
+          <div><label>Billable Hours / Week</label><input id="hrs-wk" type="number" value="25" oninput="calc()"></div>
+          <div><label>Project Estimated Hours</label><input id="proj-hrs" type="number" value="20" oninput="calc()"></div>
+          <div><label>Scope Risk Buffer (%)</label><input id="buf" type="number" value="15" oninput="calc()"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Recommended Rates &amp; Project Quote</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Min Billable Hourly Rate</div><div class="v" id="r-hr">$0</div></div>
+          <div class="kpi"><div class="l">Day Rate (7h Billable)</div><div class="v" id="r-day">$0</div></div>
+          <div class="kpi"><div class="l">Required Annual Gross</div><div class="v" style="color:var(--blue);" id="r-gross">$0</div></div>
+          <div class="kpi"><div class="l">Annual Billable Hours</div><div class="v" style="color:var(--blue);" id="r-hrs">0h</div></div>
+          <div class="kpi"><div class="l">Fixed Project Quote</div><div class="v" style="color:var(--amber);" id="r-proj">$0</div></div>
+          <div class="kpi"><div class="l">50% Upfront Deposit</div><div class="v" id="r-dep">$0</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/invoice/">Generate Bilingual Invoice / Quote →</a>
+          <a class="btn" href="https://ko-fi.com/s/dfa299eb13" target="_blank" rel="noopener">Get Offline Invoice Pack ($5+)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const g = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+      const netYr = g("net-yr"), overhead = g("overhead");
+      const tax = Math.min(80, g("tax")) / 100, fee = Math.min(30, g("fee")) / 100;
+      const weeks = Math.max(1, g("weeks")), hrsWk = Math.max(1, g("hrs-wk"));
+      const projHrs = g("proj-hrs"), buf = g("buf") / 100;
+
+      const beforeTax = netYr / (1 - tax);
+      const grossNeeded = (beforeTax + overhead) / (1 - fee);
+      const billableHrs = weeks * hrsWk;
+      const hrRate = grossNeeded / billableHrs;
+      const dayRate = hrRate * 7;
+      const projQuote = hrRate * projHrs * (1 + buf);
+
+      document.getElementById("r-hr").textContent = `$${Math.ceil(hrRate)}/hr`;
+      document.getElementById("r-day").textContent = `$${Math.ceil(dayRate)}/day`;
+      document.getElementById("r-gross").textContent = `$${Math.round(grossNeeded).toLocaleString()}`;
+      document.getElementById("r-hrs").textContent = `${Math.round(billableHrs)}h`;
+      document.getElementById("r-proj").textContent = `$${Math.ceil(projQuote).toLocaleString()}`;
+      document.getElementById("r-dep").textContent = `$${Math.ceil(projQuote * 0.5).toLocaleString()}`;
+    }
+    calc();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Freelancer Hourly Rate & Project Quote Calculator</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Why is my freelance hourly rate higher than a full-time salary divided by 2080?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Freelancers cover unpaid admin/sales hours, software overhead, payment fees, and taxes—often billing only 20–30 hours per week.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a> · <a href="/color-contrast/" style="color:#38bdf8;text-decoration:none;">Color Converter & WCAG Contrast Checker</a> · <a href="/utm-builder/" style="color:#38bdf8;text-decoration:none;">UTM Campaign Link Builder & CSV Exporter</a> · <a href="/sql-xml-formatter/" style="color:#38bdf8;text-decoration:none;">Offline SQL, XML & HTML Formatter</a> · <a href="/time-tracker/" style="color:#38bdf8;text-decoration:none;">Offline Freelancer Time Tracker & Billable Log</a>
+  </div>
+</section>
+
+</body>
+</html>
