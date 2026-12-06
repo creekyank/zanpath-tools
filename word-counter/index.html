@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Word Counter, Case Converter &amp; Line Deduplicator | 离线字数统计与文本格式转换</title>
+  <meta name="description" content="Count words, characters, bytes, sentences, and reading time offline. Convert text to Title Case, UPPERCASE, lowercase, camelCase, snake_case, URL slugs, and remove duplicate lines 100% locally in your browser.">
+  <meta name="keywords" content="offline word counter, character counter bytes, text case converter camelcase snake case, remove duplicate lines online offline, url slug generator, 离线字数统计, 文本去重大小写转换">
+  <meta property="og:title" content="Word Counter, Case Converter &amp; Text Cleaner — 100% Offline">
+  <meta property="og:description" content="Instant word/character/byte count, reading time, case conversion, slugify, and line deduplication privately in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/word-counter/">
+  <link rel="canonical" href="https://tools.zanpath.com/word-counter/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1020px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:11px 13px; }
+    .kpi .l { font-size:12px; color:var(--muted); }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--blue); margin-top:2px; }
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:8px; border:1px solid #334155; background:var(--panel); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn:hover { border-color:var(--blue); }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    textarea { width:100%; min-height:280px; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:12px; padding:14px; font-family:Consolas,Menlo,"PingFang SC",sans-serif; font-size:14px; line-height:1.6; resize:vertical; margin-bottom:14px; }
+    .footer-links { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; }
+    a { color:var(--blue); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Counter, Case Converter & Line Deduplicator", "url": "https://tools.zanpath.com/word-counter/", "description": "Count English words, CJK characters, UTF-8 bytes, and reading time offline. Convert text to Title Case, camelCase, snake_case, SEO URL slugs, sort and deduplicate lines instantly.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it accurately count both Chinese/Japanese/Korean and English words?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It counts CJK characters and Latin words together while also displaying exact character count and UTF-8 byte length."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Word Counter, Case Converter &amp; Line Deduplicator</h1>
+        <div class="sub">100% Local Browser Text Utility · Count English Words &amp; CJK Characters, Convert Cases, Generate SEO Slugs</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="kpi"><div class="l">Words (EN+CJK)</div><div class="v" id="k-words">0</div></div>
+      <div class="kpi"><div class="l">Characters</div><div class="v" id="k-chars">0</div></div>
+      <div class="kpi"><div class="l">No-Space Chars</div><div class="v" id="k-nospace">0</div></div>
+      <div class="kpi"><div class="l">UTF-8 Bytes</div><div class="v" id="k-bytes">0</div></div>
+      <div class="kpi"><div class="l">Lines</div><div class="v" id="k-lines">0</div></div>
+      <div class="kpi"><div class="l">Reading Time</div><div class="v" style="color:var(--green);" id="k-read">0m</div></div>
+    </div>
+
+    <div class="bar">
+      <button class="btn" onclick="transform('upper')">UPPERCASE</button>
+      <button class="btn" onclick="transform('lower')">lowercase</button>
+      <button class="btn" onclick="transform('title')">Title Case</button>
+      <button class="btn" onclick="transform('camel')">camelCase</button>
+      <button class="btn" onclick="transform('snake')">snake_case</button>
+      <button class="btn" onclick="transform('slug')">url-slug</button>
+      <button class="btn btn-primary" onclick="transform('dedup')">Deduplicate Lines</button>
+      <button class="btn" onclick="transform('sort')">Sort Lines A→Z</button>
+      <button class="btn" onclick="transform('trim')">Trim &amp; Drop Blanks</button>
+      <button class="btn" onclick="copyText()">Copy</button>
+      <button class="btn" onclick="clearText()">Clear</button>
+    </div>
+
+    <textarea id="txt" placeholder="Paste or type your article, SEO copy, code list, or keywords here..." oninput="updateStats()">Free Offline Web Tools for Developers &amp; E-commerce Sellers
+Zero cloud uploads, instant results.
+Free Offline Web Tools for Developers &amp; E-commerce Sellers</textarea>
+
+    <div class="footer-links">
+      <div>
+        <strong>More Free Offline Tools:</strong>
+        <a href="/markdown-pdf/">Markdown PDF Studio</a> ·
+        <a href="/diff-checker/">Text/Code Diff Checker</a> ·
+        <a href="/password-hash/">Password &amp; SHA-256</a>
+      </div>
+      <div><a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Early-Bird Offline Packs ($5+) →</a></div>
+    </div>
+  </div>
+
+  <script>
+    function updateStats() {
+      const s = document.getElementById("txt").value;
+      const cjk = (s.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+      const latin = (s.replace(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g, " ").trim().match(/[A-Za-z0-9_'-]+/g) || []).length;
+      const words = cjk + latin;
+      const bytes = new TextEncoder().encode(s).length;
+      const lines = s ? s.split(/\r?\n/).length : 0;
+      const mins = Math.max(words > 0 ? 1 : 0, Math.ceil(words / 220));
+      document.getElementById("k-words").textContent = words;
+      document.getElementById("k-chars").textContent = s.length;
+      document.getElementById("k-nospace").textContent = s.replace(/\s/g, "").length;
+      document.getElementById("k-bytes").textContent = bytes;
+      document.getElementById("k-lines").textContent = lines;
+      document.getElementById("k-read").textContent = mins + " min";
+    }
+
+    function wordsOf(line) { return (line.match(/[A-Za-z0-9]+/g) || []); }
+
+    function transform(mode) {
+      const el = document.getElementById("txt");
+      let s = el.value;
+      if (mode === "upper") s = s.toUpperCase();
+      else if (mode === "lower") s = s.toLowerCase();
+      else if (mode === "title") s = s.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+      else if (mode === "camel") s = s.split(/\r?\n/).map(l => wordsOf(l).map((w, i) => i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase()).join("")).join("\n");
+      else if (mode === "snake") s = s.split(/\r?\n/).map(l => wordsOf(l).map(w => w.toLowerCase()).join("_")).join("\n");
+      else if (mode === "slug") s = s.split(/\r?\n/).map(l => wordsOf(l).map(w => w.toLowerCase()).join("-")).join("\n");
+      else if (mode === "dedup") {
+        const seen = new Set();
+        s = s.split(/\r?\n/).filter(l => { if (seen.has(l)) return false; seen.add(l); return true; }).join("\n");
+      } else if (mode === "sort") s = s.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join("\n");
+      else if (mode === "trim") s = s.split(/\r?\n/).map(l => l.trim()).filter(Boolean).join("\n");
+      el.value = s;
+      updateStats();
+    }
+
+    function copyText() { navigator.clipboard.writeText(document.getElementById("txt").value || ""); }
+    function clearText() { document.getElementById("txt").value = ""; updateStats(); }
+    updateStats();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Word Counter, Case Converter & Line Deduplicator</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Does it accurately count both Chinese/Japanese/Korean and English words?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. It counts CJK characters and Latin words together while also displaying exact character count and UTF-8 byte length.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a>
+  </div>
+</section>
+
+</body>
+</html>

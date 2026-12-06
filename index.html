@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zanpath Free Offline Tools — 10 Privacy-First Browser Utilities (No Upload, No Signup)</title>
+  <meta name="description" content="10 free 100% offline browser tools by Zanpath: Bilingual Invoice Generator, CSV Cleaner, JSON/CSV/SQL Converter, E-commerce Profit &amp; ROAS Calculator, Bulk Image Compressor, Markdown PDF Resume, JWT/Cron/Regex Toolbox, Word Counter, Password/SHA-256 &amp; Diff Checker.">
+  <meta name="keywords" content="free offline web tools, privacy browser utilities, invoice generator pdf, csv cleaner no upload, json to sql, ecommerce roas calculator, image compressor webp, markdown to pdf, jwt decoder offline, zanpath">
+  <meta property="og:title" content="Zanpath Free Offline Tools — 10 Privacy-First Web Utilities">
+  <meta property="og:description" content="Fast, zero-upload browser tools for freelancers, sellers, and developers. Powered by Zanpath.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/">
+  <link rel="canonical" href="https://tools.zanpath.com/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Zanpath Free Offline Tools", "url": "https://tools.zanpath.com/", "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Zanpath Free Offline Web Tools Suite", "url": "https://tools.zanpath.com/", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Bilingual Invoice & Quote Studio", "url": "https://tools.zanpath.com/invoice/"}, {"@type": "ListItem", "position": 2, "name": "Messy CSV & Excel Cleaner", "url": "https://tools.zanpath.com/csv-cleaner/"}, {"@type": "ListItem", "position": 3, "name": "JSON ↔ CSV ↔ SQL Offline Studio", "url": "https://tools.zanpath.com/json-csv-sql/"}, {"@type": "ListItem", "position": 4, "name": "E-commerce Profit & Break-Even ROAS Calculator", "url": "https://tools.zanpath.com/profit-roas/"}, {"@type": "ListItem", "position": 5, "name": "Offline Bulk Image Compressor & WebP Converter", "url": "https://tools.zanpath.com/image-compressor/"}, {"@type": "ListItem", "position": 6, "name": "Markdown to PDF & Resume Studio", "url": "https://tools.zanpath.com/markdown-pdf/"}, {"@type": "ListItem", "position": 7, "name": "Offline Developer Privacy Toolbox", "url": "https://tools.zanpath.com/dev-toolbox/"}, {"@type": "ListItem", "position": 8, "name": "Word Counter, Case Converter & Line Deduplicator", "url": "https://tools.zanpath.com/word-counter/"}, {"@type": "ListItem", "position": 9, "name": "Cryptographic Password & SHA-256 Hash Generator", "url": "https://tools.zanpath.com/password-hash/"}, {"@type": "ListItem", "position": 10, "name": "Offline Text, Code & JSON Diff Checker", "url": "https://tools.zanpath.com/diff-checker/"}]}</script>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 16px 56px; }
+    .hero { text-align:center; margin-bottom:26px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(52,211,153,0.14); color:var(--green); border:1px solid rgba(52,211,153,0.35); font-size:12px; font-weight:700; margin-bottom:10px; }
+    h1 { margin:0 0 10px; font-size:31px; letter-spacing:-0.3px; }
+    .sub { color:var(--muted); max-width:740px; margin:0 auto 18px; font-size:15px; }
+    .search { max-width:460px; margin:0 auto 18px; }
+    .search input { width:100%; padding:11px 14px; border-radius:10px; border:1px solid #334155; background:var(--panel); color:var(--ink); font-size:14px; }
+    .zanpath-spotlight {
+      background:linear-gradient(135deg,#3b0764,#1e1b4b 55%,#172554);
+      border:1px solid #8b5cf6;
+      border-radius:16px;
+      padding:20px 24px;
+      margin-bottom:26px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      box-shadow:0 12px 32px rgba(91,33,182,0.22);
+    }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; border:1px solid #334155; background:var(--panel2); color:var(--ink); font-size:13px; font-weight:700; text-decoration:none; }
+    .btn:hover { border-color:var(--blue); }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-gold { background:#f59e0b; border-color:#fbbf24; color:#0f172a; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; margin-bottom:32px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .tag { display:inline-block; font-size:11px; color:var(--blue); background:rgba(56,189,248,0.12); padding:2px 8px; border-radius:6px; margin-bottom:8px; font-weight:700; }
+    .card h2 { margin:0 0 2px; font-size:17.5px; }
+    .zh { font-size:12.5px; color:#93c5fd; margin-bottom:8px; }
+    .card p { margin:0 0 15px; color:var(--muted); font-size:13.5px; }
+    .card-links { display:flex; gap:8px; flex-wrap:wrap; }
+    footer { text-align:center; color:var(--muted); font-size:12.5px; border-top:1px solid var(--border); padding-top:18px; }
+    a { color:var(--blue); }
+  </style>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">10 Free 100% Offline Tools · Zero Uploads · Zero Subscriptions</div>
+      <h1>Zanpath Free Offline Micro-Tools Suite</h1>
+      <p class="sub">Privacy-first browser tools built for freelancers, cross-border sellers, and developers. Every calculation and file conversion happens strictly on your own device.</p>
+      <div class="search"><input id="q" type="text" placeholder="Search tools (e.g. invoice, csv, roas, webp, pdf, jwt, sha256)..." oninput="filterCards()"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Early-Bird Pro Packs ($5+) on Ko-fi</a>
+        <a class="btn" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+        <a class="btn" href="https://github.com/creekyank" target="_blank" rel="noopener">Open Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="zanpath-spotlight">
+      <div style="max-width:680px;">
+        <div style="font-size:12px;font-weight:800;color:#fcd34d;letter-spacing:0.4px;text-transform:uppercase;">🔮 Featured by Zanpath.com · 在线 AI 东方命理与运势测算</div>
+        <h2 style="margin:4px 0 6px;font-size:21px;color:#fff;">Curious About Your 2026 Wealth, Career &amp; Destiny?</h2>
+        <div style="font-size:13.5px;color:#e9d5ff;">Get an instant, personalized AI Chinese Fortune Reading (Bazi 八字排盘 / Career Timing / Wealth Outlook / Relationship Insights) on <strong>Zanpath.com</strong>.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-gold" href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="padding:11px 20px;font-size:14px;">Explore Zanpath Fortune Telling →</a>
+      </div>
+    </section>
+
+    <section id="cards" class="grid">
+      <article class="card" data-q="bilingual invoice & quote studio 双语报价与账单工作室 freelancers · pdf + 50% deposit create en/中文 quotations, invoices, and receipts 100% offline with a built-in 50% upfront deposit calculator, multi-currency (usd/eur/gbp/hkd/cny), json backup, and crisp pdf export.">
+        <div>
+          <span class="tag">FREELANCERS · PDF + 50% DEPOSIT</span>
+          <h2>Bilingual Invoice & Quote Studio</h2>
+          <div class="zh">双语报价与账单工作室</div>
+          <p>Create EN/中文 quotations, invoices, and receipts 100% offline with a built-in 50% upfront deposit calculator, multi-currency (USD/EUR/GBP/HKD/CNY), JSON backup, and crisp PDF export.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/invoice/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/s/dfa299eb13" target="_blank" rel="noopener">Offline Pro Pack ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="messy csv & excel cleaner 离线 csv 表格清洗与去重工具 e-commerce & ops · zero upload drag & drop chaotic csv spreadsheets locally to remove duplicates and blank rows, normalize multi-country dates & currencies ($/€/£/¥/hk$), and download clean csvs without uploading files.">
+        <div>
+          <span class="tag">E-COMMERCE & OPS · ZERO UPLOAD</span>
+          <h2>Messy CSV & Excel Cleaner</h2>
+          <div class="zh">离线 CSV 表格清洗与去重工具</div>
+          <p>Drag & drop chaotic CSV spreadsheets locally to remove duplicates and blank rows, normalize multi-country dates & currencies ($/€/£/¥/HK$), and download clean CSVs without uploading files.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/csv-cleaner/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/s/3c079f6410" target="_blank" rel="noopener">Python Batch Kit ($7+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="json ↔ csv ↔ sql offline studio json/csv/sql 离线转换工作室 developers · data converter flatten nested json arrays to rfc-4180 csv, convert csv to typed json, validate/format/minify json, and generate escaped postgresql/mysql/sqlite insert statements locally.">
+        <div>
+          <span class="tag">DEVELOPERS · DATA CONVERTER</span>
+          <h2>JSON ↔ CSV ↔ SQL Offline Studio</h2>
+          <div class="zh">JSON/CSV/SQL 离线转换工作室</div>
+          <p>Flatten nested JSON arrays to RFC-4180 CSV, convert CSV to typed JSON, validate/format/minify JSON, and generate escaped PostgreSQL/MySQL/SQLite INSERT statements locally.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/json-csv-sql/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="e-commerce profit & break-even roas calculator 跨境电商利润率与保本 roas 计算器 sellers · profit & roas model cogs, shipping, shopify/amazon/etsy/paypal/stripe fees, fx spreads, refund loss, break-even roas, max cpa, and 5-price sensitivity scenarios with csv export.">
+        <div>
+          <span class="tag">SELLERS · PROFIT & ROAS</span>
+          <h2>E-commerce Profit & Break-Even ROAS Calculator</h2>
+          <div class="zh">跨境电商利润率与保本 ROAS 计算器</div>
+          <p>Model COGS, shipping, Shopify/Amazon/Etsy/PayPal/Stripe fees, FX spreads, refund loss, break-even ROAS, max CPA, and 5-price sensitivity scenarios with CSV export.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/profit-roas/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Seller Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="offline bulk image compressor & webp converter 离线批量图片压缩与 webp 转换器 sellers & bloggers · bulk webp batch compress, resize, and convert png, jpg, and webp images 100% locally via html5 canvas — fast core web vitals optimization with zero server uploads.">
+        <div>
+          <span class="tag">SELLERS & BLOGGERS · BULK WEBP</span>
+          <h2>Offline Bulk Image Compressor & WebP Converter</h2>
+          <div class="zh">离线批量图片压缩与 WebP 转换器</div>
+          <p>Batch compress, resize, and convert PNG, JPG, and WebP images 100% locally via HTML5 Canvas — fast Core Web Vitals optimization with zero server uploads.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/image-compressor/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="markdown to pdf & resume studio 离线 markdown 转无水印 pdf 简历工具 resumes & docs · no watermark live split-screen markdown editor with 3 clean print themes and one-click watermark-free pdf export for developer resumes, technical specs, and client proposals.">
+        <div>
+          <span class="tag">RESUMES & DOCS · NO WATERMARK</span>
+          <h2>Markdown to PDF & Resume Studio</h2>
+          <div class="zh">离线 Markdown 转无水印 PDF 简历工具</div>
+          <p>Live split-screen Markdown editor with 3 clean print themes and one-click watermark-free PDF export for developer resumes, technical specs, and client proposals.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/markdown-pdf/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="offline developer privacy toolbox 开发者隐私工具箱 (jwt/cron/regex) developers · zero network calls decode production jwts safely offline, explain 5-field cron expressions, test javascript regex live, base64/url encode & decode, convert unix timestamps, and generate uuid v4.">
+        <div>
+          <span class="tag">DEVELOPERS · ZERO NETWORK CALLS</span>
+          <h2>Offline Developer Privacy Toolbox</h2>
+          <div class="zh">开发者隐私工具箱 (JWT/Cron/Regex)</div>
+          <p>Decode production JWTs safely offline, explain 5-field Cron expressions, test JavaScript Regex live, Base64/URL encode & decode, convert Unix timestamps, and generate UUID v4.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/dev-toolbox/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="word counter, case converter & line deduplicator 离线字数统计与文本格式转换 writers & seo · en + cjk count english words, cjk characters, utf-8 bytes, and reading time offline. convert text to title case, camelcase, snake_case, seo url slugs, sort and deduplicate lines instantly.">
+        <div>
+          <span class="tag">WRITERS & SEO · EN + CJK</span>
+          <h2>Word Counter, Case Converter & Line Deduplicator</h2>
+          <div class="zh">离线字数统计与文本格式转换</div>
+          <p>Count English words, CJK characters, UTF-8 bytes, and reading time offline. Convert text to Title Case, camelCase, snake_case, SEO URL slugs, sort and deduplicate lines instantly.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/word-counter/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="cryptographic password & sha-256 hash generator 离线随机密码与 sha-256 哈希工具 security · web crypto api generate unbiased cryptographic passwords, 256-bit hex api secrets, and sha-256 / sha-384 / sha-512 hashes locally using native browser web crypto api.">
+        <div>
+          <span class="tag">SECURITY · WEB CRYPTO API</span>
+          <h2>Cryptographic Password & SHA-256 Hash Generator</h2>
+          <div class="zh">离线随机密码与 SHA-256 哈希工具</div>
+          <p>Generate unbiased cryptographic passwords, 256-bit hex API secrets, and SHA-256 / SHA-384 / SHA-512 hashes locally using native browser Web Crypto API.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/password-hash/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+      <article class="card" data-q="offline text, code & json diff checker 离线文本与代码差异对比工具 code & contracts · lcs diff compare confidential configs, source code, json files, and contract drafts line-by-line locally in your browser with lcs diff highlighting and zero uploads.">
+        <div>
+          <span class="tag">CODE & CONTRACTS · LCS DIFF</span>
+          <h2>Offline Text, Code & JSON Diff Checker</h2>
+          <div class="zh">离线文本与代码差异对比工具</div>
+          <p>Compare confidential configs, source code, JSON files, and contract drafts line-by-line locally in your browser with LCS diff highlighting and zero uploads.</p>
+        </div>
+        <div class="card-links">
+          <a class="btn btn-primary" href="/diff-checker/">Open Free Tool →</a>
+          <a class="btn" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Offline Pro Kits ($5+)</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Part of the <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener"><strong>Zanpath.com</strong></a> ecosystem ·
+      Offline Pro Kits ($5+): <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">ko-fi.com/creekyank/shop</a> ·
+      <a href="/sitemap.xml">Sitemap</a>
+    </footer>
+  </div>
+  <script>
+    function filterCards() {
+      const q = (document.getElementById("q").value || "").trim().toLowerCase();
+      document.querySelectorAll("#cards .card").forEach(el => {
+        el.style.display = !q || (el.dataset.q || "").includes(q) ? "flex" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

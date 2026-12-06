@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Text, Code &amp; JSON Diff Checker (No Upload) | 离线文本与代码差异对比工具</title>
+  <meta name="description" content="Compare two texts, config files, code snippets, or JSON payloads 100% locally in your browser with LCS line-by-line diff highlighting. Zero cloud uploads, safe for proprietary code &amp; contracts.">
+  <meta name="keywords" content="offline diff checker, code compare no upload, json diff tool local, text comparison tool privacy, 离线文本对比, 代码Diff工具">
+  <meta property="og:title" content="Offline Text, Code &amp; JSON Diff Checker — Zero Uploads">
+  <meta property="og:description" content="Line-by-line LCS diff highlighter running 100% inside your browser for proprietary code, configs, and contracts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/diff-checker/">
+  <link rel="canonical" href="https://tools.zanpath.com/diff-checker/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #334155; background:var(--panel); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    @media (max-width:780px) { .grid2 { grid-template-columns:1fr; } }
+    textarea { width:100%; min-height:200px; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:10px; padding:10px; font-family:Consolas,Menlo,monospace; font-size:12.5px; }
+    .diff-box { background:#020617; border:1px solid var(--border); border-radius:12px; padding:10px; font-family:Consolas,Menlo,monospace; font-size:12.5px; overflow-x:auto; margin-bottom:16px; }
+    .d-line { padding:2px 8px; white-space:pre; }
+    .d-add { background:rgba(34,197,94,0.18); color:#86efac; }
+    .d-del { background:rgba(239,68,68,0.20); color:#fca5a5; }
+    .d-eq { color:#94a3b8; }
+    .footer-links { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; }
+    a { color:var(--blue); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Offline Text, Code & JSON Diff Checker", "url": "https://tools.zanpath.com/diff-checker/", "description": "Compare confidential configs, source code, JSON files, and contract drafts line-by-line locally in your browser with LCS diff highlighting and zero uploads.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I safely compare proprietary source code or legal contracts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The LCS diff runs entirely inside your browser tab with zero network requests."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline Text, Code &amp; JSON Diff Checker</h1>
+        <div class="sub">100% Local Browser LCS Diff Engine · Safe for Confidential Configs, Contracts &amp; Source Code</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+      <button class="btn btn-primary" onclick="runDiff()">Compare Now</button>
+      <label style="font-size:13px;color:var(--muted);"><input id="ignore-ws" type="checkbox" onchange="runDiff()"> Ignore leading/trailing whitespace</label>
+      <span id="summary" style="font-size:13px;color:var(--blue);"></span>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="sub" style="margin-bottom:4px;">Original Text (A)</div>
+        <textarea id="a-in" oninput="runDiff()">server_host = 127.0.0.1
+port = 8080
+debug = true
+price_usd = 12.00
+cache = memory</textarea>
+      </div>
+      <div>
+        <div class="sub" style="margin-bottom:4px;">Modified Text (B)</div>
+        <textarea id="b-in" oninput="runDiff()">server_host = 0.0.0.0
+port = 8080
+debug = false
+price_usd = 5.00
+cache = memory
+tls_enabled = true</textarea>
+      </div>
+    </div>
+
+    <div id="diff-out" class="diff-box"></div>
+
+    <div class="footer-links">
+      <div>
+        <strong>More Free Offline Tools:</strong>
+        <a href="/json-csv-sql/">JSON/CSV/SQL Studio</a> ·
+        <a href="/word-counter/">Word Counter</a> ·
+        <a href="/dev-toolbox/">Dev Privacy Toolbox</a>
+      </div>
+      <div><a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Early-Bird Offline Packs ($5+) →</a></div>
+    </div>
+  </div>
+
+  <script>
+    function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+    function lcsDiff(a, b, norm) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          dp[i][j] = norm(a[i]) === norm(b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const res = [];
+      let i = 0, j = 0;
+      while (i < m && j < n) {
+        if (norm(a[i]) === norm(b[j])) { res.push({ t: "eq", line: b[j] }); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { res.push({ t: "del", line: a[i] }); i++; }
+        else { res.push({ t: "add", line: b[j] }); j++; }
+      }
+      while (i < m) { res.push({ t: "del", line: a[i++] }); }
+      while (j < n) { res.push({ t: "add", line: b[j++] }); }
+      return res;
+    }
+
+    function runDiff() {
+      const a = document.getElementById("a-in").value.replace(/\r\n/g, "\n").split("\n");
+      const b = document.getElementById("b-in").value.replace(/\r\n/g, "\n").split("\n");
+      const ign = document.getElementById("ignore-ws").checked;
+      const norm = s => ign ? s.trim() : s;
+      const diff = lcsDiff(a, b, norm);
+      let adds = 0, dels = 0;
+      document.getElementById("diff-out").innerHTML = diff.map(d => {
+        if (d.t === "add") { adds++; return `<div class="d-line d-add">+ ${esc(d.line)}</div>`; }
+        if (d.t === "del") { dels++; return `<div class="d-line d-del">- ${esc(d.line)}</div>`; }
+        return `<div class="d-line d-eq">  ${esc(d.line)}</div>`;
+      }).join("");
+      document.getElementById("summary").textContent = `+${adds} added / -${dels} removed`;
+    }
+
+    runDiff();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Offline Text, Code & JSON Diff Checker</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Can I safely compare proprietary source code or legal contracts?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. The LCS diff runs entirely inside your browser tab with zero network requests.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a>
+  </div>
+</section>
+
+</body>
+</html>

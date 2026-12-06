@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Bulk Image Compressor, Resizer &amp; WebP Converter (No Upload) | 离线批量图片压缩转换</title>
+  <meta name="description" content="Compress, resize, and batch convert PNG, JPG, and WebP images 100% locally in your browser with zero server uploads. Instant file-size reduction for Shopify, Amazon, blogs, and developers.">
+  <meta name="keywords" content="offline image compressor, bulk webp converter no upload, resize product photos browser, compress png jpg locally, free image optimizer privacy, 离线图片压缩, 批量转WebP">
+  <meta property="og:title" content="Offline Bulk Image Compressor &amp; WebP Converter (Zero Uploads)">
+  <meta property="og:description" content="Batch compress, resize, and convert PNG/JPG/WebP images privately inside your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/image-compressor/">
+  <link rel="canonical" href="https://tools.zanpath.com/image-compressor/">
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --panel2: #0f172a; --border: #1f2937;
+      --ink: #f8fafc; --muted: #94a3b8; --blue: #38bdf8; --accent: #2563eb; --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 21px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid #334155; background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--accent); border-color: #3b82f6; color: #fff; }
+    .btn-kofi { background: #e11d48; border-color: #fb7185; color: #fff; }
+    .drop { border: 2px dashed #334155; border-radius: 14px; padding: 28px 18px; text-align: center; background: var(--panel); cursor: pointer; margin-bottom: 14px; }
+    .drop.over { border-color: var(--blue); background: #0f213d; }
+    .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
+    input[type="number"], select { background: var(--panel2); color: var(--ink); border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; font-size: 13px; }
+    .list { display: grid; gap: 10px; margin-bottom: 18px; }
+    .item { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #020617; }
+    .save { color: var(--green); font-weight: 800; }
+    .footer-links { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    a { color: var(--blue); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Offline Bulk Image Compressor & WebP Converter", "url": "https://tools.zanpath.com/image-compressor/", "description": "Batch compress, resize, and convert PNG, JPG, and WebP images 100% locally via HTML5 Canvas — fast Core Web Vitals optimization with zero server uploads.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does compressing images here reduce quality drastically?", "acceptedAnswer": {"@type": "Answer", "text": "You control both output format (WebP/JPEG/PNG), quality slider (20–100%), and max width, and see exact KB savings before downloading."}}, {"@type": "Question", "name": "Is there any file count or upload limit?", "acceptedAnswer": {"@type": "Answer", "text": "No server is involved—processing runs directly in your browser Canvas API so your product photos remain 100% private."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline Bulk Image Compressor &amp; WebP Converter</h1>
+        <div class="sub">100% Local Browser Canvas Processing · Zero Uploads · Ideal for Shopify, Amazon &amp; Web Performance</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div id="drop" class="drop" onclick="document.getElementById('file-in').click()">
+      <strong style="font-size:15px;">Drop multiple PNG / JPG / WebP images here, or click to select</strong>
+      <div class="sub" style="margin-top:5px;">Processed 100% locally using HTML5 Canvas — your product photos never leave your computer.</div>
+      <input id="file-in" type="file" accept="image/*" multiple style="display:none" onchange="handleFiles(event.target.files)">
+    </div>
+
+    <div class="bar">
+      <label>Output Format:
+        <select id="fmt" onchange="reprocessAll()">
+          <option value="image/webp" selected>WebP (Smallest)</option>
+          <option value="image/jpeg">JPEG (.jpg)</option>
+          <option value="image/png">PNG (.png)</option>
+        </select>
+      </label>
+      <label>Quality: <span id="q-val">82%</span>
+        <input id="qual" type="range" min="20" max="100" value="82" oninput="document.getElementById('q-val').textContent=this.value+'%'" onchange="reprocessAll()">
+      </label>
+      <label>Max Width (px, 0=keep):
+        <input id="max-w" type="number" min="0" step="100" value="1600" style="width:92px;" onchange="reprocessAll()">
+      </label>
+      <button class="btn btn-primary" id="btn-dl-all" disabled onclick="downloadAll()">Download All</button>
+      <button class="btn" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div id="summary" class="sub" style="margin-bottom:10px;">No images loaded yet.</div>
+    <div id="list" class="list"></div>
+
+    <div class="footer-links">
+      <div>
+        <strong>More 100% Offline Free Tools:</strong>
+        <a href="/invoice/">Bilingual Invoice</a> ·
+        <a href="/csv-cleaner/">CSV Cleaner</a> ·
+        <a href="/profit-roas/">E-commerce Profit Calc</a> ·
+        <a href="/markdown-pdf/">Markdown PDF Studio</a>
+      </div>
+      <div><a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Get Low-Cost Offline Pro Packs ($5+) →</a></div>
+    </div>
+  </div>
+
+  <script>
+    let sourceFiles = [];
+    let processed = [];
+
+    function fmtBytes(b) {
+      if (b < 1024) return b + " B";
+      if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1048576).toFixed(2) + " MB";
+    }
+
+    function extForMime(mime) {
+      if (mime === "image/webp") return "webp";
+      if (mime === "image/jpeg") return "jpg";
+      return "png";
+    }
+
+    function compressOne(file, mime, quality, maxWidth) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (maxWidth > 0 && w > maxWidth) {
+            h = Math.round(h * (maxWidth / w));
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          if (mime === "image/jpeg") {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(blob => {
+            if (!blob) return reject(new Error("Canvas export failed"));
+            const base = file.name.replace(/\.[^.]+$/, "");
+            const outName = `${base}.${extForMime(mime)}`;
+            resolve({
+              origName: file.name, origSize: file.size,
+              outName, outSize: blob.size, w, h,
+              blob, previewUrl: URL.createObjectURL(blob)
+            });
+          }, mime, quality);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Unsupported image")); };
+        img.src = url;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const added = Array.from(fileList || []).filter(f => f.type.startsWith("image/"));
+      if (!added.length) return;
+      sourceFiles = sourceFiles.concat(added);
+      await reprocessAll();
+    }
+
+    async function reprocessAll() {
+      processed.forEach(p => URL.revokeObjectURL(p.previewUrl));
+      processed = [];
+      if (!sourceFiles.length) { renderList(); return; }
+      const mime = document.getElementById("fmt").value;
+      const quality = Math.max(0.2, Math.min(1.0, (parseInt(document.getElementById("qual").value, 10) || 82) / 100));
+      const maxW = Math.max(0, parseInt(document.getElementById("max-w").value, 10) || 0);
+      for (const f of sourceFiles) {
+        try { processed.push(await compressOne(f, mime, quality, maxW)); } catch (_) {}
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("list");
+      const btnAll = document.getElementById("btn-dl-all");
+      btnAll.disabled = processed.length === 0;
+      if (!processed.length) {
+        document.getElementById("summary").textContent = "No images loaded yet.";
+        listEl.innerHTML = "";
+        return;
+      }
+      const origTotal = processed.reduce((a, p) => a + p.origSize, 0);
+      const outTotal = processed.reduce((a, p) => a + p.outSize, 0);
+      const pct = origTotal > 0 ? Math.round((1 - outTotal / origTotal) * 100) : 0;
+      document.getElementById("summary").innerHTML =
+        `Processed <b>${processed.length}</b> image(s): ${fmtBytes(origTotal)} → <b>${fmtBytes(outTotal)}</b> (<span class="save">${pct >= 0 ? "-" + pct : "+" + Math.abs(pct)}%</span>)`;
+      listEl.innerHTML = processed.map((p, idx) => {
+        const saved = p.origSize > 0 ? Math.round((1 - p.outSize / p.origSize) * 100) : 0;
+        return `<div class="item">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img class="thumb" src="${p.previewUrl}" alt="">
+            <div>
+              <strong>${p.outName.replace(/</g,"&lt;")}</strong>
+              <div class="sub">${p.w}×${p.h}px · ${fmtBytes(p.origSize)} → ${fmtBytes(p.outSize)} (<span class="save">${saved >= 0 ? "-" + saved : "+" + Math.abs(saved)}%</span>)</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="downloadOne(${idx})">Download</button>
+        </div>`;
+      }).join("");
+    }
+
+    function downloadOne(idx) {
+      const p = processed[idx];
+      if (!p) return;
+      const a = document.createElement("a");
+      a.href = p.previewUrl;
+      a.download = p.outName;
+      a.click();
+    }
+
+    function downloadAll() {
+      processed.forEach((_, idx) => setTimeout(() => downloadOne(idx), idx * 180));
+    }
+
+    function clearAll() {
+      processed.forEach(p => URL.revokeObjectURL(p.previewUrl));
+      sourceFiles = [];
+      processed = [];
+      renderList();
+    }
+
+    const dz = document.getElementById("drop");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+    dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("over"); handleFiles(e.dataTransfer.files); });
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Offline Bulk Image Compressor & WebP Converter</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Does compressing images here reduce quality drastically?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">You control both output format (WebP/JPEG/PNG), quality slider (20–100%), and max width, and see exact KB savings before downloading.</p></details><details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Is there any file count or upload limit?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">No server is involved—processing runs directly in your browser Canvas API so your product photos remain 100% private.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a>
+  </div>
+</section>
+
+</body>
+</html>

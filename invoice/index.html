@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Bilingual Invoice &amp; Quote Generator (PDF + 50% Deposit) | 免费离线双语报价与账单工具</title>
+  <meta name="description" content="100% offline, private, free bilingual (English/Chinese) invoice, quotation &amp; receipt generator with 50% deposit calculator, multi-currency (USD/EUR/GBP/HKD/CNY), JSON backup, and instant PDF export. No signup required.">
+  <meta name="keywords" content="free invoice generator, offline invoice maker, bilingual quotation template, freelancer deposit calculator, PDF invoice generator no signup, 双语报价单, 离线账单生成器">
+  <meta property="og:title" content="Bilingual Invoice &amp; Quote Studio — Free Offline PDF Generator">
+  <meta property="og:description" content="Zero-signup, 100% private single-file HTML5 invoice &amp; quotation generator with 50% deposit calculator and clean PDF export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/invoice/">
+  <link rel="canonical" href="https://tools.zanpath.com/invoice/">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --green: #059669;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: #172554;
+      --border: #1f2937;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.2s, color 0.2s;
+    }
+    .toolbar {
+      max-width: 980px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sheet {
+      max-width: 980px;
+      margin: 14px auto 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .doc-badge {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 6px; text-align: left; }
+    th { font-size: 11.5px; color: var(--muted); text-transform: uppercase; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    @media (max-width: 720px) { .summary-grid { grid-template-columns: 1fr; } }
+    .totals {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--accent-soft);
+    }
+    .totals-line { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; font-size: 14px; }
+    .totals-grand { font-size: 19px; font-weight: 900; color: var(--accent); border-top: 2px solid var(--border); padding-top: 10px; margin-top: 10px; }
+    .deposit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .deposit-val { color: var(--green); font-weight: 800; }
+    .footer-sig { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media print {
+      body, body.dark { background: #fff !important; color: #0f172a !important; --card: #fff; --ink: #0f172a; --border: #cbd5e1; --accent-soft: #f8fafc; }
+      .no-print { display: none !important; }
+      .sheet { box-shadow: none; border: none; margin: 0; padding: 0; max-width: 100%; }
+      input, select, textarea { border: none; padding: 2px 0; resize: none; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bilingual Invoice & Quote Studio", "url": "https://tools.zanpath.com/invoice/", "description": "Create EN/中文 quotations, invoices, and receipts 100% offline with a built-in 50% upfront deposit calculator, multi-currency (USD/EUR/GBP/HKD/CNY), JSON backup, and crisp PDF export.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this invoice generator really 100% offline and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything runs locally in your browser with zero server uploads. Your client names, prices, and notes stay strictly on your own device."}}, {"@type": "Question", "name": "How do I export a clean PDF without browser buttons?", "acceptedAnswer": {"@type": "Answer", "text": "Click Print / Save PDF in the top toolbar and choose Save as PDF. Dedicated @media print CSS hides all editing controls automatically."}}, {"@type": "Question", "name": "Can I calculate a 50% deposit and balance due?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Adjust the Upfront Deposit (%) box in the totals card to automatically compute Deposit Due Now and Balance on Delivery."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="toolbar no-print">
+    <div>
+      <span class="brand-title" id="app-title">Bilingual Invoice &amp; Quote Studio</span>
+      <span class="pill" data-i18n="offlineBadge">100% Offline · Zero Cloud Tracking</span>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <button class="btn" onclick="toggleLang()">EN / 中文</button>
+      <button class="btn" onclick="toggleTheme()" id="btn-theme">Dark / Light</button>
+      <button class="btn" onclick="exportJson()" data-i18n="btnExport">Export JSON</button>
+      <button class="btn" onclick="document.getElementById('import-file').click()" data-i18n="btnImport">Import JSON</button>
+      <input id="import-file" type="file" accept=".json" style="display:none" onchange="importJson(event)">
+      <button class="btn" onclick="resetDraft()" data-i18n="btnReset">Reset</button>
+      <a class="btn" href="https://ko-fi.com/s/dfa299eb13" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" data-i18n="btnSupport">Get Pro Pack ($5)</a>
+      <button class="btn btn-primary" onclick="window.print()" id="btn-print">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h1 class="doc-badge" id="doc-heading">QUOTATION / 报价单</h1>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="doc-subtitle">Professional Freelance Service Proposal &amp; Billing</div>
+      </div>
+      <div style="min-width:220px;">
+        <label data-i18n="docNo">Document No.</label>
+        <input id="doc-no" value="QT-2026-001" oninput="saveDraft()" style="font-weight:700;">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label data-i18n="docType">Document Type</label>
+        <select id="doc-type" onchange="syncHeading()">
+          <option value="QUOTATION">QUOTATION / 报价单</option>
+          <option value="INVOICE">INVOICE / 账单</option>
+          <option value="RECEIPT">RECEIPT / 收款收据</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="currency">Currency</label>
+        <select id="currency" onchange="recalc()">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="HKD">HKD (HK$)</option>
+          <option value="CNY">CNY (¥)</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="issueDate">Issue Date</label>
+        <input id="issue-date" type="date" onchange="saveDraft()">
+      </div>
+      <div>
+        <label data-i18n="dueDate">Valid Until / Due Date</label>
+        <input id="due-date" type="date" onchange="saveDraft()">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label data-i18n="seller">From (Freelancer / Studio)</label>
+        <textarea id="seller" rows="3" oninput="saveDraft()">Independent Automation &amp; Dev Studio
+GitHub: github.com/creekyank
+Email: creekyank@gmail.com</textarea>
+      </div>
+      <div>
+        <label data-i18n="buyer">Bill To (Client)</label>
+        <textarea id="buyer" rows="3" oninput="saveDraft()">Acme Client LLC
+Attn: Operations Lead
+billing@client-company.com</textarea>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:46%" data-i18n="itemDesc">Deliverable / Service Description</th>
+          <th style="width:13%" data-i18n="qty">Qty</th>
+          <th style="width:17%" data-i18n="unitPrice">Unit Price</th>
+          <th style="width:17%" class="num" data-i18n="lineTotal">Amount</th>
+          <th style="width:7%" class="no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="items-body"></tbody>
+    </table>
+
+    <button class="btn no-print" onclick="addItem()" data-i18n="addRow">+ Add Line Item</button>
+
+    <div class="summary-grid">
+      <div>
+        <label data-i18n="paymentMethod">Payment Methods (PayPal / Wise / Bank)</label>
+        <textarea id="payment-info" rows="3" oninput="saveDraft()">PayPal / Wise / Bank Transfer supported.
+Milestone Terms: 50% deposit to start, 50% upon delivery &amp; verification.</textarea>
+        <label style="margin-top:10px;" data-i18n="notes">Scope &amp; Delivery Terms</label>
+        <textarea id="notes" rows="3" oninput="saveDraft()">Includes clean source code, automated tests, and step-by-step usage guide. Up to 2 rounds of minor revisions included within 7 days of delivery.</textarea>
+      </div>
+
+      <div class="totals">
+        <div class="totals-line"><span data-i18n="subtotal">Subtotal</span><strong id="t-sub">USD 0.00</strong></div>
+        <div class="totals-line">
+          <span data-i18n="discount">Discount (%)</span>
+          <input id="discount" type="number" min="0" max="100" step="0.5" value="0" style="width:84px;text-align:right;" oninput="recalc()">
+        </div>
+        <div class="totals-line">
+          <span data-i18n="tax">Tax (%)</span>
+          <input id="tax" type="number" min="0" max="100" step="0.5" value="0" style="width:84px;text-align:right;" oninput="recalc()">
+        </div>
+        <div class="totals-line totals-grand"><span data-i18n="grandTotal">Total</span><span id="t-grand">USD 0.00</span></div>
+
+        <div class="deposit-box">
+          <div class="totals-line">
+            <span data-i18n="depositPct">Upfront Deposit (%)</span>
+            <input id="deposit-pct" type="number" min="0" max="100" step="5" value="50" style="width:84px;text-align:right;" oninput="recalc()">
+          </div>
+          <div class="totals-line"><span data-i18n="depositDue">Deposit Due Now</span><span class="deposit-val" id="t-deposit">USD 0.00</span></div>
+          <div class="totals-line"><span data-i18n="balanceDue">Balance on Delivery</span><strong id="t-balance">USD 0.00</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-sig">
+      <span data-i18n="thankYou">Thank you for your business! / 感谢您的信任与合作！</span>
+      <span>Generated locally with Bilingual Invoice &amp; Quote Studio</span>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bilingual_invoice_studio_v2";
+    let lang = "en";
+    let items = [
+      { desc: "Python Automation & Data Cleaning Script / Python 自动化与数据清洗脚本开发", qty: 1, price: 120 },
+      { desc: "Automated Unit Tests & Documentation / 自动化单元测试与交付文档", qty: 1, price: 30 }
+    ];
+
+    const I18N = {
+      en: {
+        appTitle: "Bilingual Invoice & Quote Studio",
+        offlineBadge: "100% Offline · Zero Cloud Tracking",
+        btnExport: "Export JSON", btnImport: "Import JSON", btnReset: "Reset", btnSupport: "Get Pro Pack ($5)", btnPrint: "Print / Save PDF",
+        docType: "Document Type", docNo: "Document No.", currency: "Currency", issueDate: "Issue Date", dueDate: "Due / Valid Until",
+        seller: "From (Freelancer / Studio)", buyer: "Bill To (Client)",
+        itemDesc: "Deliverable / Service Description", qty: "Qty", unitPrice: "Unit Price", lineTotal: "Amount",
+        addRow: "+ Add Line Item", paymentMethod: "Payment Methods (PayPal / Wise / Bank)", notes: "Scope & Delivery Terms",
+        subtotal: "Subtotal", discount: "Discount (%)", tax: "Tax (%)", grandTotal: "Grand Total",
+        depositPct: "Upfront Deposit (%)", depositDue: "Deposit Due Now", balanceDue: "Balance on Delivery",
+        thankYou: "Thank you for your business! / 感谢您的信任与合作！",
+        headings: { QUOTATION: "QUOTATION / 报价单", INVOICE: "INVOICE / 账单", RECEIPT: "RECEIPT / 收据" }
+      },
+      zh: {
+        appTitle: "自由职业者双语报价与账单工作室",
+        offlineBadge: "100% 离线隐私 · 零外部依赖",
+        btnExport: "导出 JSON", btnImport: "导入 JSON", btnReset: "重置示例", btnSupport: "早鸟完整包 ($5)", btnPrint: "打印 / 导出 PDF",
+        docType: "单据类型", docNo: "单据编号", currency: "结算币种", issueDate: "签发日期", dueDate: "有效期 / 截止日",
+        seller: "收款方（个人 / 工作室）", buyer: "客户信息",
+        itemDesc: "服务与交付明细", qty: "数量", unitPrice: "单价", lineTotal: "小计",
+        addRow: "+ 新增明细行", paymentMethod: "收款方式（PayPal / Wise / 银行转账）", notes: "交付范围与条款说明",
+        subtotal: "小计", discount: "折扣 (%)", tax: "税率 (%)", grandTotal: "应付总计",
+        depositPct: "预付定金比例 (%)", depositDue: "当前应付定金", balanceDue: "交付验收尾款",
+        thankYou: "感谢您的信任与合作！ / Thank you for your business!",
+        headings: { QUOTATION: "报价单 / QUOTATION", INVOICE: "商业账单 / INVOICE", RECEIPT: "收款收据 / RECEIPT" }
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function applyI18n() {
+      const dict = I18N[lang];
+      document.getElementById("app-title").textContent = dict.appTitle;
+      document.getElementById("btn-print").textContent = dict.btnPrint;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      syncHeading(false);
+    }
+
+    function syncHeading(shouldSave = true) {
+      const t = document.getElementById("doc-type").value;
+      document.getElementById("doc-heading").textContent = I18N[lang].headings[t] || t;
+      if (shouldSave) saveDraft();
+    }
+
+    function toggleLang() { lang = lang === "en" ? "zh" : "en"; applyI18n(); saveDraft(); }
+    function toggleTheme() { document.body.classList.toggle("dark"); saveDraft(); }
+
+    function renderItems() {
+      const cur = document.getElementById("currency").value;
+      const body = document.getElementById("items-body");
+      body.innerHTML = items.map((it, i) => {
+        const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
+        return `<tr>
+          <td><input value="${escapeHtml(it.desc)}" oninput="updateItem(${i}, 'desc', this.value)"></td>
+          <td><input type="number" step="0.5" min="0" value="${Number(it.qty) || 0}" oninput="updateItem(${i}, 'qty', this.value)"></td>
+          <td><input type="number" step="0.01" min="0" value="${Number(it.price) || 0}" oninput="updateItem(${i}, 'price', this.value)"></td>
+          <td class="num">${cur} ${sub.toFixed(2)}</td>
+          <td class="no-print"><button class="btn" onclick="removeItem(${i})">×</button></td>
+        </tr>`;
+      }).join("");
+      recalc(false);
+    }
+
+    function updateItem(idx, key, val) {
+      items[idx][key] = key === "desc" ? val : parseFloat(val) || 0;
+      recalc(true);
+    }
+
+    function addItem() { items.push({ desc: "", qty: 1, price: 0 }); renderItems(); }
+    function removeItem(idx) { items.splice(idx, 1); renderItems(); }
+
+    function recalc(refreshAmounts = true) {
+      const cur = document.getElementById("currency").value;
+      const subtotal = items.reduce((acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+      const discRate = Math.min(100, Math.max(0, parseFloat(document.getElementById("discount").value) || 0)) / 100;
+      const taxRate = Math.min(100, Math.max(0, parseFloat(document.getElementById("tax").value) || 0)) / 100;
+      const depRate = Math.min(100, Math.max(0, parseFloat(document.getElementById("deposit-pct").value) || 0)) / 100;
+      const grand = subtotal * (1 - discRate) * (1 + taxRate);
+      const deposit = grand * depRate;
+      const balance = Math.max(0, grand - deposit);
+
+      document.getElementById("t-sub").textContent = `${cur} ${subtotal.toFixed(2)}`;
+      document.getElementById("t-grand").textContent = `${cur} ${grand.toFixed(2)}`;
+      document.getElementById("t-deposit").textContent = `${cur} ${deposit.toFixed(2)}`;
+      document.getElementById("t-balance").textContent = `${cur} ${balance.toFixed(2)}`;
+
+      if (refreshAmounts) {
+        document.querySelectorAll("#items-body tr").forEach((tr, i) => {
+          const td = tr.children[3];
+          if (td && items[i]) td.textContent = `${cur} ${((Number(items[i].qty)||0)*(Number(items[i].price)||0)).toFixed(2)}`;
+        });
+      }
+      saveDraft();
+    }
+
+    function getState() {
+      return {
+        lang,
+        dark: document.body.classList.contains("dark"),
+        docType: document.getElementById("doc-type").value,
+        docNo: document.getElementById("doc-no").value,
+        currency: document.getElementById("currency").value,
+        issueDate: document.getElementById("issue-date").value,
+        dueDate: document.getElementById("due-date").value,
+        seller: document.getElementById("seller").value,
+        buyer: document.getElementById("buyer").value,
+        paymentInfo: document.getElementById("payment-info").value,
+        notes: document.getElementById("notes").value,
+        discount: document.getElementById("discount").value,
+        tax: document.getElementById("tax").value,
+        depositPct: document.getElementById("deposit-pct").value,
+        items
+      };
+    }
+
+    function applyState(s) {
+      if (!s || typeof s !== "object") return;
+      if (s.lang === "zh" || s.lang === "en") lang = s.lang;
+      document.body.classList.toggle("dark", Boolean(s.dark));
+      if (s.docType) document.getElementById("doc-type").value = s.docType;
+      if (s.docNo) document.getElementById("doc-no").value = s.docNo;
+      if (s.currency) document.getElementById("currency").value = s.currency;
+      if (s.issueDate) document.getElementById("issue-date").value = s.issueDate;
+      if (s.dueDate) document.getElementById("due-date").value = s.dueDate;
+      if (s.seller) document.getElementById("seller").value = s.seller;
+      if (s.buyer) document.getElementById("buyer").value = s.buyer;
+      if (s.paymentInfo) document.getElementById("payment-info").value = s.paymentInfo;
+      if (s.notes) document.getElementById("notes").value = s.notes;
+      if (s.discount !== undefined) document.getElementById("discount").value = s.discount;
+      if (s.tax !== undefined) document.getElementById("tax").value = s.tax;
+      if (s.depositPct !== undefined) document.getElementById("deposit-pct").value = s.depositPct;
+      if (Array.isArray(s.items) && s.items.length) items = s.items;
+    }
+
+    function saveDraft() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(getState())); } catch (_) {}
+    }
+
+    function loadDraft() {
+      const today = new Date();
+      const due = new Date(today.getTime() + 7 * 86400000);
+      document.getElementById("issue-date").value = today.toISOString().slice(0, 10);
+      document.getElementById("due-date").value = due.toISOString().slice(0, 10);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyState(JSON.parse(raw));
+      } catch (_) {}
+    }
+
+    function exportJson() {
+      saveDraft();
+      const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${document.getElementById("doc-no").value || "invoice"}.json`;
+      a.click();
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyState(JSON.parse(reader.result));
+          applyI18n();
+          renderItems();
+        } catch (err) {
+          alert("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDraft() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    loadDraft();
+    applyI18n();
+    renderItems();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Bilingual Invoice & Quote Studio</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Is this invoice generator really 100% offline and private?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. Everything runs locally in your browser with zero server uploads. Your client names, prices, and notes stay strictly on your own device.</p></details><details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">How do I export a clean PDF without browser buttons?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Click Print / Save PDF in the top toolbar and choose Save as PDF. Dedicated @media print CSS hides all editing controls automatically.</p></details><details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Can I calculate a 50% deposit and balance due?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. Adjust the Upfront Deposit (%) box in the totals card to automatically compute Deposit Due Now and Balance on Delivery.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a>
+  </div>
+</section>
+
+</body>
+</html>

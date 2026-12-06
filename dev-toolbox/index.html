@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Developer Privacy Toolbox: JWT Decoder, Cron Explainer, Regex, Base64 &amp; Timestamp | 离线开发者隐私工具箱</title>
+  <meta name="description" content="Decode JWT tokens, explain cron expressions in plain English, test JavaScript regex live, encode/decode Base64 &amp; URL, convert Unix timestamps, and generate UUID v4 — 100% offline in your browser with zero server calls.">
+  <meta name="keywords" content="offline jwt decoder no upload, cron expression explainer, regex tester offline, base64 encoder decoder privacy, unix timestamp converter, developer toolbox offline, 离线JWT解析, Cron表达式解析">
+  <meta property="og:title" content="Offline Developer Privacy Toolbox — JWT, Cron, Regex, Base64, UUID">
+  <meta property="og:description" content="Zero-network-call browser toolbox so your production JWTs and strings never leave your machine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/dev-toolbox/">
+  <link rel="canonical" href="https://tools.zanpath.com/dev-toolbox/">
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --panel2: #0f172a; --border: #1f2937;
+      --ink: #f8fafc; --muted: #94a3b8; --blue: #38bdf8; --accent: #2563eb; --green: #34d399; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 21px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab { padding: 8px 14px; border-radius: 9px; border: 1px solid #334155; background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tab.active { background: var(--accent); border-color: #3b82f6; color: #fff; }
+    .pane { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .pane.active { display: block; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid #334155; background: var(--panel2); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: #3b82f6; color: #fff; }
+    .btn-kofi { background: #e11d48; border-color: #fb7185; color: #fff; }
+    textarea, input[type="text"] { width: 100%; background: #020617; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; font-family: Consolas, Menlo, monospace; font-size: 13px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+    pre { margin: 6px 0 0; background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12.5px; color: #cbd5e1; white-space: pre-wrap; word-break: break-all; }
+    .hl { background: rgba(52, 211, 153, 0.25); color: #6ee7b7; border-radius: 3px; padding: 0 2px; }
+    .footer-links { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    a { color: var(--blue); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Offline Developer Privacy Toolbox", "url": "https://tools.zanpath.com/dev-toolbox/", "description": "Decode production JWTs safely offline, explain 5-field Cron expressions, test JavaScript Regex live, Base64/URL encode & decode, convert Unix timestamps, and generate UUID v4.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why use an offline JWT decoder instead of online sites?", "acceptedAnswer": {"@type": "Answer", "text": "Production JWT payloads often contain internal user IDs, roles, and claims. Decoding 100% locally ensures zero chance of server logging."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Offline Developer Privacy Toolbox</h1>
+        <div class="sub">Zero Network Calls · Safe for Production JWTs, Regex, Cron Schedules, Base64, URL &amp; Timestamps</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('jwt', this)">JWT Decoder</button>
+      <button class="tab" onclick="showTab('cron', this)">Cron Explainer</button>
+      <button class="tab" onclick="showTab('regex', this)">Regex Tester</button>
+      <button class="tab" onclick="showTab('b64', this)">Base64 / URL</button>
+      <button class="tab" onclick="showTab('time', this)">Unix Time &amp; UUID</button>
+    </div>
+
+    <section id="p-jwt" class="pane active">
+      <label class="sub">Paste JWT Token (decoded 100% locally, never sent anywhere):</label>
+      <textarea id="jwt-in" rows="3" oninput="decodeJwt()">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEyMyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NjU2MDAwMCwiZXhwIjoxNzk2NjQ2NDAwfQ.signature_placeholder</textarea>
+      <div class="grid2">
+        <div><strong style="color:var(--blue);font-size:13px;">Header</strong><pre id="jwt-hdr"></pre></div>
+        <div><strong style="color:var(--green);font-size:13px;">Payload &amp; Expiry</strong><pre id="jwt-pay"></pre></div>
+      </div>
+    </section>
+
+    <section id="p-cron" class="pane">
+      <label class="sub">5-Field Cron Expression (min hour dom month dow):</label>
+      <input id="cron-in" type="text" value="*/15 9-18 * * 1-5" oninput="explainCron()">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn" onclick="setCron('*/5 * * * *')">Every 5m</button>
+        <button class="btn" onclick="setCron('0 3 * * *')">Daily 03:00</button>
+        <button class="btn" onclick="setCron('30 9 * * 1-5')">Weekdays 09:30</button>
+        <button class="btn" onclick="setCron('0 0 1 * *')">1st of Month</button>
+      </div>
+      <pre id="cron-out" style="margin-top:10px;color:var(--green);"></pre>
+    </section>
+
+    <section id="p-regex" class="pane">
+      <div class="grid2" style="margin-top:0;">
+        <div><label class="sub">Pattern</label><input id="rx-pat" type="text" value="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" oninput="testRegex()"></div>
+        <div><label class="sub">Flags</label><input id="rx-flg" type="text" value="g" oninput="testRegex()"></div>
+      </div>
+      <div style="margin-top:10px;"><label class="sub">Test Text</label><textarea id="rx-txt" rows="4" oninput="testRegex()">Contact alice@example.com or billing@acme.io (ignore bad@@email).</textarea></div>
+      <pre id="rx-out"></pre>
+    </section>
+
+    <section id="p-b64" class="pane">
+      <textarea id="b64-in" rows="4" placeholder="Enter text, Base64, or URL-encoded string...">Hello Offline Dev Studio!</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+        <button class="btn btn-primary" onclick="doEnc('b64e')">Base64 Encode</button>
+        <button class="btn btn-primary" onclick="doEnc('b64d')">Base64 Decode</button>
+        <button class="btn" onclick="doEnc('urle')">URL Encode</button>
+        <button class="btn" onclick="doEnc('urld')">URL Decode</button>
+      </div>
+      <pre id="b64-out"></pre>
+    </section>
+
+    <section id="p-time" class="pane">
+      <div class="grid2" style="margin-top:0;">
+        <div>
+          <label class="sub">Unix Timestamp (seconds or ms)</label>
+          <input id="ts-in" type="text" oninput="convertTs()">
+          <button class="btn" style="margin-top:8px;" onclick="setNowTs()">Now</button>
+          <pre id="ts-out"></pre>
+        </div>
+        <div>
+          <label class="sub">Cryptographic UUID v4 Generator</label>
+          <button class="btn btn-primary" onclick="genUuids()">Generate 5 UUIDs</button>
+          <pre id="uuid-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-links">
+      <div>
+        <strong>More 100% Offline Free Tools:</strong>
+        <a href="/json-csv-sql/">JSON/CSV/SQL</a> ·
+        <a href="/csv-cleaner/">CSV Cleaner</a> ·
+        <a href="/invoice/">Invoice Studio</a> ·
+        <a href="/image-compressor/">Image Compressor</a>
+      </div>
+      <div><a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Browse Offline Pro Toolkits ($5+) →</a></div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("p-" + id).classList.add("active");
+    }
+
+    function b64UrlDecode(str) {
+      const pad = "=".repeat((4 - (str.length % 4)) % 4);
+      const b64 = (str + pad).replace(/-/g, "+").replace(/_/g, "/");
+      return decodeURIComponent(escape(atob(b64)));
+    }
+
+    function decodeJwt() {
+      try {
+        const parts = document.getElementById("jwt-in").value.trim().split(".");
+        if (parts.length < 2) throw new Error("JWT must contain at least 2 dot-separated parts");
+        const hdr = JSON.parse(b64UrlDecode(parts[0]));
+        const pay = JSON.parse(b64UrlDecode(parts[1]));
+        let note = "";
+        if (pay.exp) note += `\n\n// exp (UTC): ${new Date(pay.exp * 1000).toISOString()}`;
+        if (pay.iat) note += `\n// iat (UTC): ${new Date(pay.iat * 1000).toISOString()}`;
+        document.getElementById("jwt-hdr").textContent = JSON.stringify(hdr, null, 2);
+        document.getElementById("jwt-pay").textContent = JSON.stringify(pay, null, 2) + note;
+      } catch (e) {
+        document.getElementById("jwt-hdr").textContent = "Error: " + e.message;
+        document.getElementById("jwt-pay").textContent = "";
+      }
+    }
+
+    function setCron(expr) { document.getElementById("cron-in").value = expr; explainCron(); }
+    function explainCron() {
+      const raw = document.getElementById("cron-in").value.trim();
+      const p = raw.split(/\s+/);
+      if (p.length !== 5) { document.getElementById("cron-out").textContent = "Invalid: standard cron requires exactly 5 fields (minute hour day-of-month month day-of-week)."; return; }
+      const [min, hr, dom, mon, dow] = p;
+      const desc = (val, unit) => val === "*" ? `every ${unit}` : (val.startsWith("*/") ? `every ${val.slice(2)} ${unit}(s)` : `${unit} ${val}`);
+      document.getElementById("cron-out").textContent =
+        `Schedule Summary:\n- Minute: ${desc(min, "minute")}\n- Hour: ${desc(hr, "hour")}\n- Day of Month: ${desc(dom, "day")}\n- Month: ${desc(mon, "month")}\n- Day of Week: ${desc(dow, "weekday (0=Sun..6=Sat)")}`;
+    }
+
+    function testRegex() {
+      try {
+        const re = new RegExp(document.getElementById("rx-pat").value, document.getElementById("rx-flg").value);
+        const txt = document.getElementById("rx-txt").value;
+        const matches = [...txt.matchAll(re.flags.includes("g") ? re : new RegExp(re.source, re.flags + "g"))];
+        document.getElementById("rx-out").textContent = matches.length
+          ? `Found ${matches.length} match(es):\n` + matches.map((m, i) => `${i + 1}. "${m[0]}" at index ${m.index}`).join("\n")
+          : "No matches found.";
+      } catch (e) { document.getElementById("rx-out").textContent = "Regex Error: " + e.message; }
+    }
+
+    function doEnc(mode) {
+      const v = document.getElementById("b64-in").value;
+      try {
+        let out = "";
+        if (mode === "b64e") out = btoa(unescape(encodeURIComponent(v)));
+        else if (mode === "b64d") out = decodeURIComponent(escape(atob(v.trim())));
+        else if (mode === "urle") out = encodeURIComponent(v);
+        else out = decodeURIComponent(v);
+        document.getElementById("b64-out").textContent = out;
+      } catch (e) { document.getElementById("b64-out").textContent = "Error: " + e.message; }
+    }
+
+    function setNowTs() { document.getElementById("ts-in").value = Math.floor(Date.now() / 1000); convertTs(); }
+    function convertTs() {
+      const n = Number(document.getElementById("ts-in").value.trim());
+      if (!Number.isFinite(n)) { document.getElementById("ts-out").textContent = "Enter a valid number"; return; }
+      const ms = Math.abs(n) > 1e11 ? n : n * 1000;
+      const d = new Date(ms);
+      document.getElementById("ts-out").textContent = `UTC ISO: ${d.toISOString()}\nLocal:   ${d.toLocaleString()}`;
+    }
+
+    function genUuids() {
+      const arr = Array.from({ length: 5 }, () => crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+      }));
+      document.getElementById("uuid-out").textContent = arr.join("\n");
+    }
+
+    decodeJwt(); explainCron(); testRegex(); setNowTs(); genUuids();
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — Offline Developer Privacy Toolbox</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Why use an offline JWT decoder instead of online sites?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Production JWT payloads often contain internal user IDs, roles, and claims. Decoding 100% locally ensures zero chance of server logging.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/json-csv-sql/" style="color:#38bdf8;text-decoration:none;">JSON ↔ CSV ↔ SQL Offline Studio</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a>
+  </div>
+</section>
+
+</body>
+</html>

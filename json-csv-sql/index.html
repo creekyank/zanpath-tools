@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline JSON to CSV &amp; SQL INSERT Converter (No Upload) | 离线 JSON/CSV/SQL 转换工具</title>
+  <meta name="description" content="Convert nested JSON arrays to CSV, CSV to JSON, and generate safe PostgreSQL/MySQL/SQLite INSERT statements 100% offline in your browser with zero server uploads. Prettify, minify, validate JSON instantly.">
+  <meta name="keywords" content="json to csv offline, csv to sql insert generator, nested json flattener, json formatter no upload, sql insert generator online free, 离线JSON转CSV, JSON转SQL工具">
+  <meta property="og:title" content="JSON ↔ CSV ↔ SQL Offline Studio — Zero Upload Developer Tool">
+  <meta property="og:description" content="Flatten nested JSON to CSV, convert CSV to JSON, and generate SQL INSERT statements 100% locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tools.zanpath.com/json-csv-sql/">
+  <link rel="canonical" href="https://tools.zanpath.com/json-csv-sql/">
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --panel2: #0f172a; --border: #1f2937;
+      --ink: #f8fafc; --muted: #94a3b8; --blue: #38bdf8; --accent: #2563eb;
+      --green: #34d399; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 21px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid #334155; background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--accent); border-color: #3b82f6; color: #fff; }
+    .btn-kofi { background: #e11d48; border-color: #fb7185; color: #fff; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+    input[type="text"], select { background: var(--panel2); color: var(--ink); border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .panes { grid-template-columns: 1fr; } }
+    .pane { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; }
+    .pane-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--blue); }
+    textarea { width: 100%; min-height: 350px; resize: vertical; background: #020617; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; font-family: Consolas, Menlo, monospace; font-size: 12.5px; line-height: 1.5; }
+    .status { font-size: 12.5px; padding: 8px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); margin-bottom: 14px; }
+    .status.ok { border-color: rgba(52, 211, 153, 0.4); color: var(--green); }
+    .status.err { border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    .footer-links { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    a { color: var(--blue); }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON ↔ CSV ↔ SQL Offline Studio", "url": "https://tools.zanpath.com/json-csv-sql/", "description": "Flatten nested JSON arrays to RFC-4180 CSV, convert CSV to typed JSON, validate/format/minify JSON, and generate escaped PostgreSQL/MySQL/SQLite INSERT statements locally.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Web Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Zanpath", "url": "https://zanpath.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does nested JSON flattening work?", "acceptedAnswer": {"@type": "Answer", "text": "Nested objects such as customer.name and customer.country are flattened into dot-notation CSV headers automatically while preserving RFC-4180 quoting."}}, {"@type": "Question", "name": "Is the generated SQL INSERT output safe against single quotes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. String values escape single quotes (e.g., O''Connor) and identifiers are quoted for PostgreSQL/SQLite or MySQL."}}]}</script>
+</head>
+<body>
+
+<div class="zp-top-banner no-print" style="background:linear-gradient(90deg,#312e81,#1e1b4b,#4c1d95);color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(167,139,250,0.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <a href="/" style="color:#93c5fd;font-weight:800;text-decoration:none;">⚡ Zanpath Free Tools</a>
+    <span style="opacity:.45;">|</span>
+    <span>✨ Curious about your 2026 Wealth, Career &amp; Luck? / 想知道 2026 事业财运与流年运势？</span>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:3px 10px;border-radius:999px;font-weight:800;text-decoration:none;font-size:12px;">Try Zanpath AI Fortune Telling →</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+    <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All 10 Tools</a>
+    <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="color:#fda4af;text-decoration:none;font-weight:700;">Pro Packs ($5+)</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>JSON ↔ CSV ↔ SQL Offline Studio</h1>
+        <div class="sub">100% Local Browser Processing · Zero Server Uploads · Nested JSON Flattening + SQL INSERT Generator</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="/">All Free Tools</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="bar">
+      <button class="btn" onclick="loadSampleJson()">Load Nested JSON Sample</button>
+      <button class="btn" onclick="loadSampleCsv()">Load CSV Sample</button>
+      <button class="btn btn-primary" onclick="jsonToCsv()">JSON → CSV (Flatten)</button>
+      <button class="btn btn-primary" onclick="csvToJson()">CSV → JSON</button>
+      <button class="btn btn-primary" onclick="toSqlInsert()">JSON/CSV → SQL INSERT</button>
+      <button class="btn" onclick="formatJson(2)">Format JSON</button>
+      <button class="btn" onclick="formatJson(0)">Minify JSON</button>
+      <label style="font-size:12px;color:var(--muted);">Table: <input id="sql-table" type="text" value="orders" style="width:110px;"></label>
+      <select id="sql-dialect">
+        <option value="postgres">PostgreSQL / SQLite</option>
+        <option value="mysql">MySQL</option>
+      </select>
+    </div>
+
+    <div id="status" class="status">Ready. Paste JSON or CSV on the left, or click a sample button to test instantly.</div>
+
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <span>Input (JSON or CSV)</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" style="padding:3px 8px;font-size:12px;" onclick="document.getElementById('file-in').click()">Open File</button>
+            <input id="file-in" type="file" accept=".json,.csv,.txt" style="display:none" onchange="openFile(event)">
+            <button class="btn" style="padding:3px 8px;font-size:12px;" onclick="document.getElementById('input-area').value=''">Clear</button>
+          </div>
+        </div>
+        <textarea id="input-area" placeholder="Paste JSON array/object or CSV rows here..."></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <span id="out-label">Output</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn" style="padding:3px 8px;font-size:12px;" onclick="copyOut()">Copy</button>
+            <button class="btn" style="padding:3px 8px;font-size:12px;" onclick="downloadOut()">Download</button>
+          </div>
+        </div>
+        <textarea id="output-area" readonly placeholder="Converted CSV, JSON, or SQL will appear here..."></textarea>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <strong>More 100% Offline Free Tools:</strong>
+        <a href="/csv-cleaner/">Messy CSV Cleaner</a> ·
+        <a href="/invoice/">Bilingual Invoice Studio</a> ·
+        <a href="/profit-roas/">E-commerce Profit &amp; ROAS Calc</a>
+      </div>
+      <div>
+        <a href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener">Browse Offline Pro Toolkits on Ko-fi →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentExt = "txt";
+
+    function setStatus(msg, ok = true) {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = "status " + (ok ? "ok" : "err");
+    }
+
+    function flattenObject(obj, prefix = "", out = {}) {
+      if (obj === null || typeof obj !== "object") {
+        out[prefix || "value"] = obj;
+        return out;
+      }
+      if (Array.isArray(obj)) {
+        out[prefix || "value"] = JSON.stringify(obj);
+        return out;
+      }
+      for (const [k, v] of Object.entries(obj)) {
+        const key = prefix ? `${prefix}.${k}` : k;
+        if (v !== null && typeof v === "object" && !Array.isArray(v)) {
+          flattenObject(v, key, out);
+        } else if (Array.isArray(v)) {
+          out[key] = JSON.stringify(v);
+        } else {
+          out[key] = v;
+        }
+      }
+      return out;
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQuotes) {
+          if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell); cell = ""; }
+          else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+          else cell += ch;
+        }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      return rows.filter(r => r.some(c => c.trim() !== ""));
+    }
+
+    function parseRecords(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) throw new Error("Input is empty");
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        const parsed = JSON.parse(trimmed);
+        const arr = Array.isArray(parsed) ? parsed : [parsed];
+        return arr.map(item => flattenObject(item));
+      }
+      const matrix = parseCsv(trimmed);
+      if (matrix.length < 2) throw new Error("CSV must have a header row and at least 1 data row");
+      const headers = matrix[0].map(h => h.trim());
+      return matrix.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] ?? ""; });
+        return obj;
+      });
+    }
+
+    function jsonToCsv() {
+      try {
+        const raw = document.getElementById("input-area").value.trim();
+        const parsed = JSON.parse(raw);
+        const arr = (Array.isArray(parsed) ? parsed : [parsed]).map(x => flattenObject(x));
+        const cols = [];
+        for (const r of arr) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k);
+        const q = v => {
+          const s = v === null || v === undefined ? "" : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const lines = [cols.map(q).join(","), ...arr.map(r => cols.map(c => q(r[c])).join(","))];
+        document.getElementById("output-area").value = lines.join("\n");
+        document.getElementById("out-label").textContent = `CSV Output (${arr.length} rows × ${cols.length} cols)`;
+        currentExt = "csv";
+        setStatus(`Converted ${arr.length} JSON record(s) into ${cols.length} flattened CSV columns.`);
+      } catch (e) { setStatus("JSON → CSV error: " + e.message, false); }
+    }
+
+    function csvToJson() {
+      try {
+        const matrix = parseCsv(document.getElementById("input-area").value);
+        if (matrix.length < 2) throw new Error("CSV requires header + at least 1 row");
+        const headers = matrix[0].map(h => h.trim());
+        const out = matrix.slice(1).map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            const v = (r[idx] ?? "").trim();
+            if (v !== "" && !isNaN(Number(v)) && !/^0\d+/.test(v)) obj[h] = Number(v);
+            else if (v.toLowerCase() === "true") obj[h] = true;
+            else if (v.toLowerCase() === "false") obj[h] = false;
+            else obj[h] = v;
+          });
+          return obj;
+        });
+        document.getElementById("output-area").value = JSON.stringify(out, null, 2);
+        document.getElementById("out-label").textContent = `JSON Output (${out.length} objects)`;
+        currentExt = "json";
+        setStatus(`Converted ${out.length} CSV rows to formatted JSON.`);
+      } catch (e) { setStatus("CSV → JSON error: " + e.message, false); }
+    }
+
+    function toSqlInsert() {
+      try {
+        const rows = parseRecords(document.getElementById("input-area").value);
+        const table = (document.getElementById("sql-table").value.trim() || "records").replace(/[^A-Za-z0-9_]/g, "_");
+        const dialect = document.getElementById("sql-dialect").value;
+        const qi = name => dialect === "mysql" ? "`" + name.replace(/`/g, "``") + "`" : '"' + name.replace(/"/g, '""') + '"';
+        const qv = val => {
+          if (val === null || val === undefined || val === "") return "NULL";
+          if (typeof val === "number" && Number.isFinite(val)) return String(val);
+          if (typeof val === "boolean") return val ? "TRUE" : "FALSE";
+          return "'" + String(val).replace(/'/g, "''") + "'";
+        };
+        const cols = [];
+        for (const r of rows) for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k);
+        const colSql = cols.map(qi).join(", ");
+        const stmts = rows.map(r => `INSERT INTO ${qi(table)} (${colSql}) VALUES (${cols.map(c => qv(r[c])).join(", ")});`);
+        document.getElementById("output-area").value = stmts.join("\n");
+        document.getElementById("out-label").textContent = `SQL Output (${stmts.length} statements · ${dialect})`;
+        currentExt = "sql";
+        setStatus(`Generated ${stmts.length} escaped SQL INSERT statements for table "${table}".`);
+      } catch (e) { setStatus("SQL generation error: " + e.message, false); }
+    }
+
+    function formatJson(indent) {
+      try {
+        const obj = JSON.parse(document.getElementById("input-area").value);
+        document.getElementById("output-area").value = indent ? JSON.stringify(obj, null, indent) : JSON.stringify(obj);
+        document.getElementById("out-label").textContent = indent ? "Formatted JSON" : "Minified JSON";
+        currentExt = "json";
+        setStatus(indent ? "JSON is valid and formatted." : "JSON is valid and minified.");
+      } catch (e) { setStatus("Invalid JSON: " + e.message, false); }
+    }
+
+    function loadSampleJson() {
+      document.getElementById("input-area").value = JSON.stringify([
+        { order_id: "ORD-101", customer: { name: "Alice Chen", country: "US" }, amount_usd: 149.5, paid: true },
+        { order_id: "ORD-102", customer: { name: "O'Connor Labs", country: "UK" }, amount_usd: 299.0, paid: false }
+      ], null, 2);
+      jsonToCsv();
+    }
+
+    function loadSampleCsv() {
+      document.getElementById("input-area").value = "sku,product_name,price_usd,in_stock\nKIT-01,Offline Invoice Studio,12.00,true\nKIT-02,CSV Cleaner Pro,15.00,true";
+      csvToJson();
+    }
+
+    function openFile(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById("input-area").value = r.result; setStatus(`Loaded local file: ${f.name}`); };
+      r.readAsText(f);
+    }
+
+    function copyOut() {
+      navigator.clipboard.writeText(document.getElementById("output-area").value || "").then(() => setStatus("Output copied to clipboard."));
+    }
+
+    function downloadOut() {
+      const text = document.getElementById("output-area").value;
+      if (!text) return;
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `converted.${currentExt}`;
+      a.click();
+    }
+  </script>
+
+<section class="no-print" style="max-width:1020px;margin:18px auto 40px;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;color:#f8fafc;">
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:14px;padding:20px;margin-bottom:14px;">
+    <h2 style="margin:0 0 12px;font-size:17px;color:#38bdf8;">Frequently Asked Questions — JSON ↔ CSV ↔ SQL Offline Studio</h2>
+    <details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">How does nested JSON flattening work?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Nested objects such as customer.name and customer.country are flattened into dot-notation CSV headers automatically while preserving RFC-4180 quoting.</p></details><details style="border:1px solid #1f2937;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#0f172a;"><summary style="cursor:pointer;font-weight:700;color:#e2e8f0;">Is the generated SQL INSERT output safe against single quotes?</summary><p style="margin:8px 0 0;color:#94a3b8;font-size:13.5px;">Yes. String values escape single quotes (e.g., O''Connor) and identifiers are quoted for PostgreSQL/SQLite or MySQL.</p></details>
+  </div>
+  <div style="background:linear-gradient(135deg,#2e1065,#1e1b4b);border:1px solid #7c3aed;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <strong style="font-size:15px;color:#fde68a;">🔮 Explore Zanpath.com — AI Chinese Metaphysics &amp; Online Fortune Telling</strong>
+      <div style="font-size:13px;color:#ddd6fe;margin-top:4px;">Discover personalized Bazi (八字命理), career timing, wealth insights &amp; daily luck readings online at Zanpath.com.</div>
+    </div>
+    <a href="https://zanpath.com/?utm_source=tools_zanpath&utm_medium=banner" target="_blank" rel="noopener" style="background:#f59e0b;color:#0f172a;padding:9px 16px;border-radius:9px;font-weight:800;text-decoration:none;font-size:13px;">Visit Zanpath.com →</a>
+  </div>
+  <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;color:#94a3b8;line-height:1.8;">
+    <strong style="color:#e2e8f0;">All Free Offline Tools on tools.zanpath.com:</strong> <a href="/invoice/" style="color:#38bdf8;text-decoration:none;">Bilingual Invoice & Quote Studio</a> · <a href="/csv-cleaner/" style="color:#38bdf8;text-decoration:none;">Messy CSV & Excel Cleaner</a> · <a href="/profit-roas/" style="color:#38bdf8;text-decoration:none;">E-commerce Profit & Break-Even ROAS Calculator</a> · <a href="/image-compressor/" style="color:#38bdf8;text-decoration:none;">Offline Bulk Image Compressor & WebP Converter</a> · <a href="/markdown-pdf/" style="color:#38bdf8;text-decoration:none;">Markdown to PDF & Resume Studio</a> · <a href="/dev-toolbox/" style="color:#38bdf8;text-decoration:none;">Offline Developer Privacy Toolbox</a> · <a href="/word-counter/" style="color:#38bdf8;text-decoration:none;">Word Counter, Case Converter & Line Deduplicator</a> · <a href="/password-hash/" style="color:#38bdf8;text-decoration:none;">Cryptographic Password & SHA-256 Hash Generator</a> · <a href="/diff-checker/" style="color:#38bdf8;text-decoration:none;">Offline Text, Code & JSON Diff Checker</a>
+  </div>
+</section>
+
+</body>
+</html>
