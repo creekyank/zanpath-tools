@@ -59,6 +59,7 @@
     }
   </style>
 <!-- ZP_HEAD_START -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6266608093166835" crossorigin="anonymous"></script>
   <link rel="alternate" hreflang="en" href="https://tools.zanpath.com/markdown-pdf/?lang=en">
   <link rel="alternate" hreflang="es" href="https://tools.zanpath.com/markdown-pdf/?lang=es">
   <link rel="alternate" hreflang="pt" href="https://tools.zanpath.com/markdown-pdf/?lang=pt">
@@ -387,8 +388,11 @@ Replace manual weekly spreadsheet cleanup with a repeatable **one-click Python s
     <a href="https://github.com/creekyank/markdown-resume-pdf-offline" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;text-decoration:none;" data-zp-chrome="spec_gh">GitHub Source &amp; Releases ↗</a>
   </div>
 
-  <!-- Compliant AdSense-Ready Container (hidden until Publisher ID is configured) -->
-  <div class="zp-ad-slot" data-zp-ad-slot="true" aria-label="Advertisement" style="display:none;margin:0 0 14px;padding:10px;border:1px dashed #bae6fd;border-radius:12px;text-align:center;background:#f8fcff;"></div>
+  <!-- Compliant Google AdSense Auto-Responsive Ad Container (Online Only, Away from Download Controls) -->
+  <div class="zp-ad-slot" data-zp-ad-slot="true" aria-label="Advertisement" style="margin:0 0 14px;padding:10px 12px;border:1px solid #dbeefe;border-radius:12px;text-align:center;background:rgba(255,255,255,0.75);min-height:28px;">
+    <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:6px;">Advertisement</div>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6266608093166835" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
 
   <!-- 3-Step Quick Guide -->
   <div style="background:rgba(255,255,255,0.88);border:1px solid #bae6fd;border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 8px 24px rgba(2,132,199,0.05);">
@@ -625,6 +629,7 @@ Replace manual weekly spreadsheet cleanup with a repeatable **one-click Python s
     var out = __ZP_RAW_DOC__;
     out = out.replace(mLang, "/*" + "ZP_LANG_START" + "*/" + JSON.stringify(lang) + "/*" + "ZP_LANG_END" + "*/");
     out = out.replace(mOff, "/*" + "ZP_OFFLINE_START" + "*/true/*" + "ZP_OFFLINE_END" + "*/");
+    out = out.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, "");
     out = out.replace(/<html\b[^>]*>/i, '<html lang="' + lang + '">');
     out = out.replace(/<title>[^<]*<\/title>/i, "<title>" + meta.name.replace(/</g, "&lt;") + " (" + lang.toUpperCase() + ") | Zanpath Offline</title>");
     var blob = new Blob([out], {type: "text/html;charset=utf-8"});
@@ -649,6 +654,11 @@ Replace manual weekly spreadsheet cleanup with a repeatable **one-click Python s
     sel.addEventListener("change", function(e) { applyLang(e.target.value); });
   }
   applyLang(detectInitialLang());
+  if (!ZP_OFFLINE_STANDALONE && window.location.protocol.indexOf("http") === 0) {
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  } else {
+    document.querySelectorAll(".zp-ad-slot").forEach(function(el) { el.style.display = "none"; });
+  }
 })();
 </script>
 <!-- ZP_BOTTOM_END -->
