@@ -827,6 +827,7 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
     out = out.replace(mLang, "/*" + "ZP_LANG_START" + "*/" + JSON.stringify(lang) + "/*" + "ZP_LANG_END" + "*/");
     out = out.replace(mOff, "/*" + "ZP_OFFLINE_START" + "*/true/*" + "ZP_OFFLINE_END" + "*/");
     out = out.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, "");
+    out = out.replace(/<script id="zp-analytics-tracker">[\s\S]*?<\/script>/gi, "");
     out = out.replace(/<html\b[^>]*>/i, '<html lang="' + lang + '">');
     out = out.replace(/<title>[^<]*<\/title>/i, "<title>" + meta.name.replace(/</g, "&lt;") + " (" + lang.toUpperCase() + ") | Zanpath Offline</title>");
     var blob = new Blob([out], {type: "text/html;charset=utf-8"});
@@ -856,6 +857,81 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
   } else {
     document.querySelectorAll(".zp-ad-slot").forEach(function(el) { el.style.display = "none"; });
   }
+})();
+</script>
+<script id="zp-analytics-tracker">
+(function(){
+  if (window.location.protocol.indexOf("http") !== 0) return;
+  var qp = new URLSearchParams(window.location.search);
+  var act = qp.get("zan_admin");
+  if (act === "exclude") {
+    try {
+      localStorage.setItem("zan_tools_admin_excluded", "1");
+      localStorage.setItem("zan_admin_excluded", "1");
+      document.cookie = "zan_admin_excluded=1; domain=.zanpath.com; path=/; max-age=315360000; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=1; path=/; max-age=315360000; SameSite=Lax";
+    } catch (e) {}
+    var t = document.getElementById("zpToast");
+    if (t) { t.textContent = "🛡️ 本设备已永久免统计（手机/电脑均生效）"; t.style.display = "block"; setTimeout(function(){ t.style.display = "none"; }, 5000); }
+    return;
+  }
+  if (act === "include") {
+    try {
+      localStorage.removeItem("zan_tools_admin_excluded");
+      localStorage.removeItem("zan_admin_excluded");
+      document.cookie = "zan_admin_excluded=; domain=.zanpath.com; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=; path=/; max-age=0; SameSite=Lax";
+    } catch (e) {}
+  }
+  function isExcluded() {
+    try {
+      if (localStorage.getItem("zan_tools_admin_excluded") === "1") return true;
+      if (localStorage.getItem("zan_admin_excluded") === "1") return true;
+      if (document.cookie.indexOf("zan_admin_excluded=1") !== -1) return true;
+    } catch (e) {}
+    return false;
+  }
+  function sendEvent(eventType, toolSlug) {
+    if (isExcluded()) return;
+    try {
+      var lang = document.documentElement.lang || "en";
+      fetch("https://www.zanpath.com/api/analytics/tools-track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        keepalive: true,
+        body: JSON.stringify({
+          eventType: eventType,
+          toolSlug: toolSlug || "qr-generator",
+          path: window.location.pathname || "/",
+          locale: lang,
+          excluded: false
+        })
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  window.zpTrackEvent = sendEvent;
+  if (!isExcluded()) {
+    sendEvent("tools_pageview", "qr-generator");
+  }
+  document.addEventListener("click", function(ev) {
+    if (isExcluded()) return;
+    var el = ev.target && ev.target.closest ? ev.target.closest("a, button") : null;
+    if (!el) return;
+    if (el.id === "zpDownloadBtn") {
+      sendEvent("tools_download", "qr-generator");
+      return;
+    }
+    var href = (el.getAttribute && el.getAttribute("href")) || "";
+    if (!href) return;
+    if (href.indexOf("ko-fi.com") !== -1) {
+      sendEvent("tools_kofi_click", "qr-generator");
+    } else if (href.indexOf("github.com") !== -1 && href.indexOf("/releases") !== -1) {
+      sendEvent("tools_download", "qr-generator");
+    } else if (href.indexOf("zanpath.com") !== -1 && href.indexOf("tools.zanpath.com") === -1) {
+      sendEvent("tools_zanpath_click", "qr-generator");
+    }
+  }, true);
 })();
 </script>
 <!-- ZP_BOTTOM_END -->

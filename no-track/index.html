@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>站长设备免统计开关 | Zanpath Tools</title>
+  
+<style id="zp-sky-theme">
+:root {
+  --bg: #e0f2fe !important;
+  --bg-top: #e0f2fe !important;
+  --bg-mid: #f0f9ff !important;
+  --bg-bot: #dbeefe !important;
+  --panel: rgba(255, 255, 255, 0.90) !important;
+  --panel2: #f0f9ff !important;
+  --card: #ffffff !important;
+  --border: #bae6fd !important;
+  --ink: #0c2d48 !important;
+  --muted: #3d6480 !important;
+  --blue: #0284c7 !important;
+  --accent: #0284c7 !important;
+  --accent-soft: #e0f2fe !important;
+  --green: #059669 !important;
+  --amber: #d97706 !important;
+  --red: #dc2626 !important;
+}
+html, body {
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 48%, #dbeefe 100%) !important;
+  color: #0c2d48 !important;
+  min-height: 100vh;
+}
+.topbar, header, .header-bar, .nav-bar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: #bae6fd !important;
+  color: #0c2d48 !important;
+}
+.panel, .card, .box, .section, .hero, .tool-card, .metric, .kpi, .stat-card, .stat, .cta, .cta-box, .upsell, .promo, .pro-box, .banner {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: #bae6fd !important;
+  color: #0c2d48 !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.06);
+}
+.cta, .cta-box, .upsell, .promo, .pro-box {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%) !important;
+  border: 1px solid #7dd3fc !important;
+}
+.cta *, .cta-box *, .upsell *, .promo *, .pro-box * {
+  color: #0c2d48 !important;
+}
+.cta a, .cta-box a, .upsell a, .promo a, .pro-box a {
+  color: #0369a1 !important;
+}
+input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea, select {
+  background: #ffffff !important;
+  color: #0c2d48 !important;
+  border: 1px solid #93c5fd !important;
+}
+pre, code, .output, .diff-out, .code-box {
+  background: #f8fcff !important;
+  color: #0c2d48 !important;
+  border-color: #bae6fd !important;
+}
+table, th, td {
+  border-color: #bae6fd !important;
+  color: #0c2d48 !important;
+}
+th {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+tr:nth-child(even) td {
+  background: #f8fcff;
+}
+a { color: #0284c7; }
+button:not(.primary):not(.btn-primary):not(.danger):not(.zp-btn-primary):not(.zp-dl-btn),
+.btn:not(.primary):not(.btn-primary):not(.danger):not(.zp-btn-primary) {
+  background: #ffffff !important;
+  color: #0369a1 !important;
+  border: 1px solid #7dd3fc !important;
+}
+button:not(.primary):not(.btn-primary):not(.danger):not(.zp-btn-primary):not(.zp-dl-btn):hover,
+.btn:not(.primary):not(.btn-primary):not(.danger):not(.zp-btn-primary):hover {
+  background: #e0f2fe !important;
+}
+button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+  color: #ffffff !important;
+  border: 1px solid #0284c7 !important;
+}
+.dropzone, .drop-zone, .upload-zone {
+  background: #f0f9ff !important;
+  border-color: #38bdf8 !important;
+  color: #0369a1 !important;
+}
+.tab.active, .pill.active, .chip.active {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border-color: #0284c7 !important;
+}
+/* Zanpath Unified Top Nav */
+.zp-nav {
+  position: sticky; top: 0; z-index: 9999;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.16);
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.06);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+.zp-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.zp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0c2d48 !important; font-weight: 800; font-size: 16px; }
+.zp-brand-pill { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 8px; border-radius: 999px; }
+.zp-nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zp-nav-link { font-size: 12.5px; font-weight: 700; color: #0369a1 !important; text-decoration: none; padding: 5px 9px; border-radius: 8px; transition: background .15s; }
+.zp-nav-link:hover { background: #e0f2fe; }
+.zp-fortune-pill {
+  background: linear-gradient(135deg, #0f3d2e, #1a5542) !important;
+  color: #ecfdf5 !important;
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15, 61, 46, 0.16);
+}
+.zp-dl-btn {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+.zp-dl-btn:hover { background: linear-gradient(135deg, #0369a1, #0284c7) !important; }
+.zp-lang-select {
+  background: #ffffff !important;
+  color: #0c2d48 !important;
+  border: 1px solid #7dd3fc !important;
+  border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  width: auto !important;
+}
+.zp-toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 10000;
+  background: #0c2d48; color: #f0f9ff; padding: 11px 16px; border-radius: 12px;
+  font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(12, 45, 72, 0.28);
+  display: none; max-width: 360px;
+}
+@media print {
+  .no-print, .zp-nav, .zp-footer-wrap, .zp-toast { display: none !important; }
+  html, body { background: #ffffff !important; }
+}
+</style>
+
+  <style>
+    * { box-sizing: border-box; }
+    .wrap { max-width: 680px; margin: 36px auto; padding: 0 18px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; color: #0c2d48; }
+    .box { background: rgba(255,255,255,0.94); border: 1px solid #7dd3fc; border-radius: 20px; padding: 28px 24px; box-shadow: 0 12px 32px rgba(2,132,199,0.10); text-align: center; }
+    .badge-ok { display:inline-block; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:6px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:14px; }
+    .badge-off { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; padding:6px 14px; border-radius:999px; font-weight:800; font-size:13px; margin-bottom:14px; }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { color: #3d6480; font-size: 14px; line-height: 1.7; margin: 8px 0; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px; }
+    .b { padding:10px 18px; border-radius:10px; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; border:1px solid #7dd3fc; background:#fff; color:#0369a1; }
+    .b.primary { background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; border-color:#0284c7; }
+  </style>
+</head>
+<body>
+<!-- ZP_TOP_START -->
+<nav class="zp-nav no-print" aria-label="Zanpath Tools Navigation">
+  <div class="zp-nav-inner">
+    <a class="zp-brand zp-portal-link" href="/">
+      <span style="display:inline-flex;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;align-items:center;justify-content:center;font-weight:900;font-size:15px;">Z</span>
+      <span>Zanpath</span>
+      <span class="zp-brand-pill" data-zp-chrome="brand_sub">Offline Tools</span>
+    </a>
+    <div class="zp-nav-actions">
+      <a class="zp-nav-link zp-portal-link" href="/" data-zp-chrome="all_tools">All 25 Tools</a>
+      <a class="zp-nav-link" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" data-zp-chrome="pro_packs">Pro Packs ($5+)</a>
+      <a class="zp-fortune-pill zp-zanpath-link" href="https://www.zanpath.com/en/?utm_source=tools_zanpath&amp;utm_medium=nav" target="_blank" rel="noopener" data-zp-chrome="zp_nav_cta">🔮 Zanpath Bazi &amp; Fortune →</a>
+      
+      <select id="zpLangSelect" class="zp-lang-select" aria-label="Select Language">
+        <option value="en">EN · English</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="fr">FR · Français</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="id">ID · Indonesia</option><option value="ja">JA · 日本語</option><option value="ko">KO · 한국어</option>
+      </select>
+    </div>
+  </div>
+</nav>
+<div id="zpToast" class="zp-toast no-print"></div>
+<!-- ZP_TOP_END -->
+<main class="wrap">
+  <div class="box">
+    <div id="statusBadge" class="badge-ok">🛡️ 正在设置免统计状态...</div>
+    <h1 id="statusTitle">站长手机 / 电脑免统计管理</h1>
+    <p id="statusDesc">访问本页面后，当前设备将自动写入永久免统计标记（同时覆盖 <strong>tools.zanpath.com</strong> 与 <strong>zanpath.com</strong>），此后你的所有浏览、测试下载与点击都不会再计入每日运营报表。</p>
+    <div class="btns">
+      <button type="button" class="b primary" onclick="enableExclude()">🛡️ 设为免统计设备（推荐）</button>
+      <button type="button" class="b" onclick="disableExclude()">恢复为普通访客统计</button>
+      <a class="b" href="https://www.zanpath.com/admin/tools-report">📊 打开工具站每日中文一览表 →</a>
+      <a class="b" href="/">返回工具站首页</a>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  function render(excluded) {
+    var b = document.getElementById("statusBadge");
+    var t = document.getElementById("statusTitle");
+    if (excluded) {
+      b.className = "badge-ok";
+      b.textContent = "✅ 本设备已永久开启免统计（手机/电脑均生效）";
+      t.textContent = "🛡️ 站长免统计已生效";
+    } else {
+      b.className = "badge-off";
+      b.textContent = "📊 当前为普通访客模式（会计入统计）";
+      t.textContent = "当前设备正在被计入统计";
+    }
+  }
+  window.enableExclude = function() {
+    try {
+      localStorage.setItem("zan_tools_admin_excluded", "1");
+      localStorage.setItem("zan_admin_excluded", "1");
+      document.cookie = "zan_admin_excluded=1; domain=.zanpath.com; path=/; max-age=315360000; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=1; path=/; max-age=315360000; SameSite=Lax";
+    } catch (e) {}
+    render(true);
+  };
+  window.disableExclude = function() {
+    try {
+      localStorage.removeItem("zan_tools_admin_excluded");
+      localStorage.removeItem("zan_admin_excluded");
+      document.cookie = "zan_admin_excluded=; domain=.zanpath.com; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=; path=/; max-age=0; SameSite=Lax";
+    } catch (e) {}
+    render(false);
+  };
+  // Opening /no-track/ automatically enables exclusion unless ?action=include is explicitly passed
+  var qp = new URLSearchParams(window.location.search);
+  if (qp.get("action") === "include") {
+    window.disableExclude();
+  } else {
+    window.enableExclude();
+  }
+})();
+</script>
+</body>
+</html>
