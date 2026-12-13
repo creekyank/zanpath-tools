@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Offline Markdown to PDF &amp; Technical Docs Studio (Zero Signup) | 离线 Markdown 转 PDF 与技术文档排版</title>
   <meta name="description" content="Write Markdown with live side-by-side preview and export clean, print-ready PDF resumes, technical docs, and proposals 100% offline in your browser. Includes 3 professional print themes, zero watermarks, zero uploads.">
-  <meta name="keywords" content="markdown to pdf offline, markdown to pdf technical docs, markdown editor export pdf no watermark, developer resume template markdown, 离线Markdown转PDF, 免费程序员简历工具">
+  <meta name="keywords" content="markdown to pdf offline, markdown to pdf technical docs, markdown editor export pdf no watermark, developer spec template markdown, 离线Markdown转PDF, 免费程序员简历工具">
   <meta property="og:title" content="Markdown to PDF &amp; Technical Docs Studio — 100% Offline, No Watermark">
   <meta property="og:description" content="Write Markdown and export clean, styled PDF technical specs and proposals locally in your browser.">
   <meta property="og:type" content="website">
@@ -252,7 +252,7 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
         <option value="theme-minimal">Theme: Tech Minimal</option>
         <option value="theme-emerald">Theme: Emerald Modern</option>
       </select>
-      <button class="btn" onclick="loadTemplate('resume')">Tech Spec Template</button>
+      <button class="btn" onclick="loadTemplate('spec')">Tech Spec Template</button>
       <button class="btn" onclick="loadTemplate('proposal')">Proposal Template</button>
       <button class="btn" onclick="exportMd()">Export .md</button>
     </div>
@@ -275,7 +275,7 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
   <script>
     const KEY = "md_resume_pdf_offline_v1";
     const TEMPLATES = {
-      resume: `# Alex Chen — Zanpath Technical Specification v1.0
+      spec: `# Alex Chen — Zanpath Technical Specification v1.0
 > Remote · alex@example.com · github.com/creekyank
 
 ## Summary
@@ -359,7 +359,7 @@ Replace manual weekly spreadsheet cleanup with a repeatable **one-click Python s
     }
 
     function loadTemplate(name) {
-      document.getElementById("md-in").value = TEMPLATES[name] || TEMPLATES.resume;
+      document.getElementById("md-in").value = TEMPLATES[name] || TEMPLATES.spec;
       render();
     }
 
@@ -372,7 +372,7 @@ Replace manual weekly spreadsheet cleanup with a repeatable **one-click Python s
     }
 
     const saved = (() => { try { return localStorage.getItem(KEY); } catch (_) { return null; } })();
-    document.getElementById("md-in").value = saved || TEMPLATES.resume;
+    document.getElementById("md-in").value = saved || TEMPLATES.spec;
     render();
   </script>
 <!-- ZP_BOTTOM_START -->
