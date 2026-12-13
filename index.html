@@ -606,12 +606,15 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
     </article>
   </section>
 
-  <section class="kofi-box">
+  <section class="kofi-box" id="pro-pass">
     <div>
-      <strong style="font-size:15.5px;color:#0c2d48;" data-zp-chrome="kofi_title">Need Offline Batch Kits or Want to Support Free Tools?</strong>
-      <div style="font-size:13px;color:#3d6480;margin-top:4px;" data-zp-chrome="kofi_desc">Early-bird standalone packs ($5+ Invoice Pro Pack, $7+ Python CSV/Excel Batch Cleaner) with instant Ko-fi delivery.</div>
+      <strong style="font-size:15.5px;color:#0c2d48;">Zanpath Tools Pro Pass (All 26+ Tools · No-Install Portable Windows .exe + Web)</strong>
+      <div style="font-size:13px;color:#3d6480;margin-top:4px;">Unlock all desktop &amp; offline tools with 1 universal pass — <strong>$19.90 One-Time</strong> or <strong>$9.90/month</strong>. 14-day money-back guarantee via Paddle.com.</div>
     </div>
-    <a class="btn-open" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" data-zp-chrome="kofi_btn">Visit Ko-fi Shop ($5+) →</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn-open" style="border:none;cursor:pointer;" onclick="window.zpOpenPaddle && window.zpOpenPaddle('pri_01m9pnge0jz4hcc0bdtkvfx1cm')">Get Lifetime Pass ($19.90) →</button>
+      <button type="button" class="btn-kofi" style="cursor:pointer;" onclick="window.zpOpenPaddle && window.zpOpenPaddle('pri_01m9pnhdtdqswy062tq51gescn')">Subscribe ($9.90/mo)</button>
+    </div>
   </section>
 
   <footer>
@@ -619,12 +622,28 @@ button.primary, .btn.primary, .btn-primary, .zp-btn-primary {
     <div style="margin-top:8px;">
       <a href="/privacy/" style="color:#0369a1;font-weight:700;text-decoration:none;">Privacy Policy</a>
       · <a href="/terms/" style="color:#0369a1;font-weight:700;text-decoration:none;">Terms of Service</a>
+      · <a href="/refund/" style="color:#0369a1;font-weight:700;text-decoration:none;">Refund Policy</a>
       · <a href="/about/" style="color:#0369a1;font-weight:700;text-decoration:none;">About &amp; Contact</a>
       · <a class="zp-zanpath-link" href="https://www.zanpath.com/en/" target="_blank" rel="noopener">Zanpath.com</a>
       · <a href="https://github.com/creekyank/zanpath-tools" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 </main>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" async onload="try{window.Paddle&&Paddle.Initialize({token:'live_d35aa55202cc9f105be12d1f7f4'});}catch(e){}"></script>
+<script>
+window.zpOpenPaddle = function(priceId) {
+  try {
+    if (window.Paddle && window.Paddle.Checkout) {
+      if (!window.Paddle.Initialized) {
+        window.Paddle.Initialize({ token: 'live_d35aa55202cc9f105be12d1f7f4' });
+      }
+      window.Paddle.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }] });
+      return;
+    }
+  } catch (e) {}
+  window.open('https://ko-fi.com/creekyank/shop', '_blank', 'noopener');
+};
+</script>
 <script>
 (function(){
   var LOCALES = ["en", "es", "pt", "fr", "de", "it", "id", "ja", "ko"];
