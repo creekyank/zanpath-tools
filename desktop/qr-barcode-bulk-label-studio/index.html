@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zanpath Bulk QR &amp; FNSKU Label Studio — Zanpath Tools</title>
+  <meta name="description" content="Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.">
+  <style>
+    :root {
+      --bg-top: #f0f9ff;
+      --bg-bot: #e0f2fe;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --head: #0c4a6e;
+      --ink: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --border: #bae6fd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 26px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--head); text-decoration: none; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.9); color: var(--head);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px 32px; box-shadow: 0 12px 32px rgba(2,132,199,0.08);
+    }
+    .pill {
+      display: inline-block; background: var(--bg-bot); color: var(--accent-dark);
+      font-weight: 700; font-size: 0.82rem; padding: 5px 13px; border-radius: 999px; margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    h1 { font-size: clamp(1.65rem, 3.4vw, 2.3rem); color: var(--head); line-height: 1.2; margin-bottom: 12px; }
+    .sub { color: var(--muted); font-size: 1.03rem; max-width: 72ch; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 13px 24px; border-radius: 12px;
+      font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-sec {
+      background: var(--bg-bot); color: var(--head); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+    .price-note { color: var(--head); font-size: 0.92rem; font-weight: 700; }
+    .meta-note { color: var(--muted); font-size: 0.86rem; margin-top: 6px; word-break: break-all; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .card h3 { color: var(--head); font-size: 1.02rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .demo-box {
+      margin-top: 22px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .demo-box h2 { color: var(--head); font-size: 1.15rem; margin-bottom: 6px; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .demo-out {
+      margin-top: 12px; padding: 12px 14px; background: var(--bg-top); border-radius: 10px;
+      border: 1px solid var(--border); color: var(--head); font-size: 0.92rem; font-weight: 600;
+    }
+    footer {
+      margin-top: 32px; text-align: center; color: var(--muted); font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    }
+    footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+  </style>
+  <link rel="canonical" href="https://tools.zanpath.com/desktop/qr-barcode-bulk-label-studio/">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6266608093166835" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://tools.zanpath.com/">Zanpath Tools</a>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="it">IT</button>
+        <button class="lang-btn" data-lang="id">ID</button>
+        <button class="lang-btn" data-lang="ja">JA</button>
+        <button class="lang-btn" data-lang="ko">KO</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill" id="t-pill"></div>
+      <h1 id="t-title"></h1>
+      <p class="sub" id="t-desc"></p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://dl.zanpath.com/tools/qr-barcode-bulk-label-studio/ZanpathLabelStudio.exe" id="t-cta"></a>
+        <a class="btn-sec" href="https://ko-fi.com/creekyank/shop" target="_blank" rel="noopener" style="text-decoration:none;">Get License Key (Ko-fi) →</a>
+      <span class="price-note" id="t-price"></span>
+      </div>
+      <p class="meta-note" id="t-trial"></p>
+      <p class="meta-note"><strong id="t-sha-lbl"></strong> <code>F3E9F6027E1722B3AD3474500DBFD39DBCFCDB0CE443F88BDEA97E11BD11B875</code></p>
+      <p class="meta-note" id="t-priv"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card"><h3 id="t-f1t"></h3><p id="t-f1d"></p></div>
+      <div class="card"><h3 id="t-f2t"></h3><p id="t-f2d"></p></div>
+      <div class="card"><h3 id="t-f3t"></h3><p id="t-f3d"></p></div>
+    </section>
+
+    <section class="demo-box">
+      <h2 id="t-demo-title"></h2>
+      <p class="meta-note" id="t-demo-desc"></p>
+      <div class="demo-controls">
+        <button class="btn-primary" type="button" id="t-demo-btn"></button>
+        <button class="btn-sec" type="button" id="t-demo-reset"></button>
+        <span class="price-note" id="t-demo-left"></span>
+      </div>
+      <div class="demo-out" id="t-demo-out"></div>
+    </section>
+
+    <footer>
+      <a href="https://tools.zanpath.com/" id="f-hub"></a>
+      <a href="https://tools.zanpath.com/terms/" id="f-terms"></a>
+      <a href="https://tools.zanpath.com/refund/" id="f-refund"></a>
+      <a href="https://tools.zanpath.com/privacy/" id="f-privacy"></a>
+      <a href="https://www.zanpath.com/" id="f-main"></a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {"en": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "No installation required — double-click to run", "cta": "Download Portable Windows .exe (17.8 MB)", "price": "Pro Pass: $24.90 One-Time or $9.90/mo", "trial": "3 full-featured free runs included. On run 4, enter your License Key inside the exact same .exe — no re-download needed.", "sha_lbl": "SHA256 Checksum:", "privacy_tag": "100% Offline Local Processing · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "3-Run Free Trial Flow Preview", "demo_desc": "See how the exact same portable .exe handles 3 free runs and unlocks in place on run 4.", "demo_btn": "Simulate 1 Batch Run", "demo_reset": "Reset Preview", "demo_left": "Free runs remaining: {rem} / 3", "demo_ok": "Run #{n} complete! Full-featured output saved locally with zero cloud upload.", "demo_lock": "Trial finished (3/3 used). Inside the app, an activation box unlocks unlimited runs immediately with no re-download.", "foot_terms": "Terms", "foot_refund": "Refund Policy", "foot_privacy": "Privacy Policy", "foot_hub": "All Zanpath Tools", "foot_main": "Zanpath AI Home"}, "es": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Sin instalacion — doble clic para ejecutar", "cta": "Descargar .exe portatil de Windows (17.8 MB)", "price": "Pro Pass: $24.90 pago unico o $9.90/mes", "trial": "Incluye 3 ejecuciones completas gratis. En la 4.a, introduce tu clave dentro del mismo .exe sin volver a descargar.", "sha_lbl": "Suma SHA256:", "privacy_tag": "100% local y sin conexion · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Vista previa del limite de 3 pruebas gratis", "demo_desc": "Comprueba como el mismo .exe permite 3 usos completos y se desbloquea en la 4.a ejecucion.", "demo_btn": "Simular 1 ejecucion", "demo_reset": "Reiniciar vista previa", "demo_left": "Pruebas restantes: {rem} / 3", "demo_ok": "Ejecucion #{n} completada localmente sin subir archivos.", "demo_lock": "Prueba completada (3/3). La ventana de activacion desbloquea el mismo archivo sin redescargar.", "foot_terms": "Terminos", "foot_refund": "Reembolsos", "foot_privacy": "Privacidad", "foot_hub": "Todas las herramientas", "foot_main": "Zanpath AI"}, "pt": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Sem instalacao — clique duplo para executar", "cta": "Baixar .exe portatil do Windows (17.8 MB)", "price": "Pro Pass: $24.90 unico ou $9.90/mes", "trial": "Inclui 3 execucoes completas gratis. Na 4.a, insira sua chave no mesmo .exe sem baixar novamente.", "sha_lbl": "Checksum SHA256:", "privacy_tag": "100% offline no PC · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Previa do fluxo de 3 testes gratis", "demo_desc": "Veja como o mesmo .exe oferece 3 usos completos e desbloqueia no proprio app.", "demo_btn": "Simular 1 execucao", "demo_reset": "Reiniciar", "demo_left": "Testes restantes: {rem} / 3", "demo_ok": "Execucao #{n} concluida localmente sem envio para nuvem.", "demo_lock": "Teste concluido (3/3). A janela de ativacao libera o uso ilimitado sem novo download.", "foot_terms": "Termos", "foot_refund": "Reembolso", "foot_privacy": "Privacidade", "foot_hub": "Todas as ferramentas", "foot_main": "Zanpath AI"}, "fr": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Sans installation — double-cliquez pour lancer", "cta": "Telecharger .exe portable Windows (17.8 MB)", "price": "Pro Pass : $24.90 a vie ou $9.90/mois", "trial": "3 utilisations completes gratuites. A la 4e, entrez votre cle dans le meme .exe sans re-telecharger.", "sha_lbl": "Empreinte SHA256 :", "privacy_tag": "100% hors ligne · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Apercu des 3 essais gratuits", "demo_desc": "Decouvrez comment le meme .exe se debloque directement a la 4e execution.", "demo_btn": "Simuler 1 lot", "demo_reset": "Reinitialiser", "demo_left": "Essais restants : {rem} / 3", "demo_ok": "Execution #{n} terminee localement sans aucun envoi cloud.", "demo_lock": "Essai termine (3/3). La cle de licence debloque immediatement l'application.", "foot_terms": "Conditions", "foot_refund": "Remboursement", "foot_privacy": "Confidentialite", "foot_hub": "Tous les outils", "foot_main": "Zanpath AI"}, "de": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Keine Installation — einfach doppelklicken", "cta": "Portables Windows .exe laden (17.8 MB)", "price": "Pro Pass: $24.90 einmalig oder $9.90/Monat", "trial": "3 vollwertige Gratis-Durchlaufe. Beim 4. Mal Lizenzschlussel direkt in derselben .exe eingeben.", "sha_lbl": "SHA256-Prufsumme:", "privacy_tag": "100% offline auf dem PC · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Vorschau: 3 kostenlose Testlaufe", "demo_desc": "So entsperrt sich dieselbe portable .exe ohne erneuten Download.", "demo_btn": "1 Durchlauf simulieren", "demo_reset": "Zurucksetzen", "demo_left": "Freie Durchlaufe ubrig: {rem} / 3", "demo_ok": "Durchlauf #{n} lokal abgeschlossen, ohne Cloud-Upload.", "demo_lock": "Test beendet (3/3). Lizenzschlussel direkt im Fenster eingeben zum Entsperren.", "foot_terms": "AGB", "foot_refund": "Erstattung", "foot_privacy": "Datenschutz", "foot_hub": "Alle Tools", "foot_main": "Zanpath AI"}, "it": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Nessuna installazione — doppio clic per avviare", "cta": "Scarica .exe portatile Windows (17.8 MB)", "price": "Pro Pass: $24.90 una tantum o $9.90/mese", "trial": "3 utilizzi completi gratuiti. Al 4° inserisci la chiave nello stesso .exe senza riscaricare.", "sha_lbl": "Checksum SHA256:", "privacy_tag": "100% offline su Windows · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Anteprima delle 3 prove gratuite", "demo_desc": "Verifica come lo stesso file .exe si sblocca direttamente al 4° avvio.", "demo_btn": "Simula 1 esecuzione", "demo_reset": "Reimposta", "demo_left": "Prove rimaste: {rem} / 3", "demo_ok": "Esecuzione #{n} completata in locale senza upload cloud.", "demo_lock": "Prova completata (3/3). Inserisci la chiave per sbloccare senza riscaricare.", "foot_terms": "Termini", "foot_refund": "Rimborsi", "foot_privacy": "Privacy", "foot_hub": "Tutti gli strumenti", "foot_main": "Zanpath AI"}, "id": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "Tanpa instalasi — klik ganda untuk menjalankan", "cta": "Unduh .exe portabel Windows (17.8 MB)", "price": "Pro Pass: $24.90 sekali bayar atau $9.90/bulan", "trial": "Termasuk 3 kali pakai penuh gratis. Pada ke-4 kali, masukkan License Key di .exe yang sama tanpa unduh ulang.", "sha_lbl": "Checksum SHA256:", "privacy_tag": "100% offline di PC · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "Pratinjau 3 kali coba gratis", "demo_desc": "Lihat cara .exe portabel yang sama membuka akses penuh di kali ke-4.", "demo_btn": "Simulasikan 1 proses", "demo_reset": "Ulangi", "demo_left": "Sisa percobaan gratis: {rem} / 3", "demo_ok": "Proses #{n} selesai secara lokal tanpa unggah cloud.", "demo_lock": "Masa coba habis (3/3). Masukkan kode lisensi di aplikasi untuk membuka akses tanpa unduh ulang.", "foot_terms": "Ketentuan", "foot_refund": "Pengembalian Dana", "foot_privacy": "Privasi", "foot_hub": "Semua Alat", "foot_main": "Zanpath AI"}, "ja": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "インストール不要 — ダブルクリックですぐ起動", "cta": "ポータブル Windows .exe をダウンロード (17.8 MB)", "price": "Pro Pass: 買い切り $24.90 または月額 $9.90", "trial": "最初の3回は全機能無料で試用可能。4回目は同じ .exe 内でライセンスキーを入力するだけで解除でき、再ダウンロード不要です。", "sha_lbl": "SHA256 チェックサム:", "privacy_tag": "100% オフライン処理 · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "3回無料試用プレビュー", "demo_desc": "同じ .exe が3回無料で動き、4回目にアプリ内でロック解除される流れを体験できます。", "demo_btn": "1回テスト実行", "demo_reset": "リセット", "demo_left": "残り無料試用回数: {rem} / 3", "demo_ok": "実行 #{n} 完了。クラウド送信なしでローカル保存されました。", "demo_lock": "無料試用終了 (3/3)。アプリ内の認証欄にキーを入力すれば再ダウンロードなしで解除されます。", "foot_terms": "利用規約", "foot_refund": "返金ポリシー", "foot_privacy": "プライバシー", "foot_hub": "全ツール一覧", "foot_main": "Zanpath AI"}, "ko": {"title": "Zanpath Bulk QR & FNSKU Label Studio", "desc": "Generate print-ready 300 DPI Code128 FNSKU barcodes and ISO-compliant QR label sheets (Avery 5160 30-up, A4 24-up, Thermal 2x1/4x6) 100% offline.", "pill": "설치 필요 없음 — 더블 클릭으로 바로 실행", "cta": "포터블 Windows .exe 다운로드 (17.8 MB)", "price": "Pro Pass: 평생 소장 $24.90 또는 월 $9.90", "trial": "전체 기능 3회 무료 체험 제공. 4번째 실행 시 같은 .exe 안에서 라이선스 키를 입력하면 재다운로드 없이 즉시 해제됩니다.", "sha_lbl": "SHA256 체크섬:", "privacy_tag": "100% 오프라인 로컬 처리 · Windows 10/11 (64-bit)", "f1t": "ISO-Compliant QR & Code128", "f1d": "Pure built-in barcode and ISO/IEC 18004 QR encoders with exact format-bit placement and live preview.", "f2t": "FBA & Thermal Templates", "f2d": "Export Avery 5160 Letter 30-up, A4 24-up, Thermal 2x1 in, and Thermal 4x6 in print layouts.", "f3t": "Multi-Page PDF & PNG", "f3d": "Import SKU CSV lists with quantities and output 300 DPI PDF sheets or individual SKU PNG files.", "demo_title": "3회 무료 체험 미리보기", "demo_desc": "동일한 .exe 파일이 4번째 실행 시 앱 내에서 바로 잠금 해제되는 방식을 확인하세요.", "demo_btn": "1회 테스트 실행", "demo_reset": "초기화", "demo_left": "남은 무료 체험: {rem} / 3", "demo_ok": "실행 #{n} 완료! 클라우드 업로드 없이 로컬에 저장되었습니다.", "demo_lock": "무료 체험 종료 (3/3). 앱 내 인증창에 키를 입력하면 재다운로드 없이 해제됩니다.", "foot_terms": "이용약관", "foot_refund": "환불 정책", "foot_privacy": "개인정보처리방침", "foot_hub": "전체 도구", "foot_main": "Zanpath AI"}};
+      let lang = "en";
+      let used = 0;
+
+      function render() {
+        const d = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.getElementById("t-pill").textContent = d.pill;
+        document.getElementById("t-title").textContent = d.title;
+        document.getElementById("t-desc").textContent = d.desc;
+        document.getElementById("t-cta").textContent = d.cta;
+        document.getElementById("t-price").textContent = d.price;
+        document.getElementById("t-trial").textContent = d.trial;
+        document.getElementById("t-sha-lbl").textContent = d.sha_lbl;
+        document.getElementById("t-priv").textContent = d.privacy_tag;
+        document.getElementById("t-f1t").textContent = d.f1t;
+        document.getElementById("t-f1d").textContent = d.f1d;
+        document.getElementById("t-f2t").textContent = d.f2t;
+        document.getElementById("t-f2d").textContent = d.f2d;
+        document.getElementById("t-f3t").textContent = d.f3t;
+        document.getElementById("t-f3d").textContent = d.f3d;
+        document.getElementById("t-demo-title").textContent = d.demo_title;
+        document.getElementById("t-demo-desc").textContent = d.demo_desc;
+        document.getElementById("t-demo-btn").textContent = d.demo_btn;
+        document.getElementById("t-demo-reset").textContent = d.demo_reset;
+        document.getElementById("t-demo-left").textContent = d.demo_left.replace("{rem}", Math.max(0, 3 - used));
+        document.getElementById("f-hub").textContent = d.foot_hub;
+        document.getElementById("f-terms").textContent = d.foot_terms;
+        document.getElementById("f-refund").textContent = d.foot_refund;
+        document.getElementById("f-privacy").textContent = d.foot_privacy;
+        document.getElementById("f-main").textContent = d.foot_main;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        const out = document.getElementById("t-demo-out");
+        if (used === 0) out.textContent = d.demo_left.replace("{rem}", "3");
+        else if (used <= 3) out.textContent = d.demo_ok.replace("{n}", String(used));
+        else out.textContent = d.demo_lock;
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => { lang = btn.dataset.lang; render(); });
+      });
+      document.getElementById("t-demo-btn").addEventListener("click", () => {
+        if (used < 4) used += 1;
+        render();
+      });
+      document.getElementById("t-demo-reset").addEventListener("click", () => {
+        used = 0;
+        render();
+      });
+      render();
+    })();
+  </script>
+<script id="zp-analytics-tracker">
+(function(){
+  if (window.location.protocol.indexOf("http") !== 0) return;
+  var qp = new URLSearchParams(window.location.search);
+  var act = qp.get("zan_admin");
+  if (act === "exclude") {
+    try {
+      localStorage.setItem("zan_tools_admin_excluded", "1");
+      localStorage.setItem("zan_admin_excluded", "1");
+      document.cookie = "zan_admin_excluded=1; domain=.zanpath.com; path=/; max-age=315360000; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=1; path=/; max-age=315360000; SameSite=Lax";
+    } catch (e) {}
+    var t = document.getElementById("zpToast");
+    if (t) { t.textContent = "🛡️ 本设备已永久免统计（手机/电脑均生效）"; t.style.display = "block"; setTimeout(function(){ t.style.display = "none"; }, 5000); }
+    return;
+  }
+  if (act === "include") {
+    try {
+      localStorage.removeItem("zan_tools_admin_excluded");
+      localStorage.removeItem("zan_admin_excluded");
+      document.cookie = "zan_admin_excluded=; domain=.zanpath.com; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "zan_admin_excluded=; path=/; max-age=0; SameSite=Lax";
+    } catch (e) {}
+  }
+  function isExcluded() {
+    try {
+      if (localStorage.getItem("zan_tools_admin_excluded") === "1") return true;
+      if (localStorage.getItem("zan_admin_excluded") === "1") return true;
+      if (document.cookie.indexOf("zan_admin_excluded=1") !== -1) return true;
+    } catch (e) {}
+    return false;
+  }
+  function sendEvent(eventType, toolSlug) {
+    if (isExcluded()) return;
+    try {
+      var lang = document.documentElement.lang || "en";
+      fetch("https://www.zanpath.com/api/analytics/tools-track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        keepalive: true,
+        body: JSON.stringify({
+          eventType: eventType,
+          toolSlug: toolSlug || "desktop-qr-barcode-bulk-label-studio",
+          path: window.location.pathname || "/",
+          locale: lang,
+          excluded: false
+        })
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  window.zpTrackEvent = sendEvent;
+  if (!isExcluded()) {
+    sendEvent("tools_pageview", "desktop-qr-barcode-bulk-label-studio");
+  }
+  document.addEventListener("click", function(ev) {
+    if (isExcluded()) return;
+    var el = ev.target && ev.target.closest ? ev.target.closest("a, button") : null;
+    if (!el) return;
+    if (el.id === "zpDownloadBtn") {
+      sendEvent("tools_download", "desktop-qr-barcode-bulk-label-studio");
+      return;
+    }
+    var href = (el.getAttribute && el.getAttribute("href")) || "";
+    if (!href) return;
+    if (href.indexOf("ko-fi.com") !== -1) {
+      sendEvent("tools_kofi_click", "desktop-qr-barcode-bulk-label-studio");
+    } else if (href.indexOf("github.com") !== -1 && href.indexOf("/releases") !== -1) {
+      sendEvent("tools_download", "desktop-qr-barcode-bulk-label-studio");
+    } else if (href.indexOf("zanpath.com") !== -1 && href.indexOf("tools.zanpath.com") === -1) {
+      sendEvent("tools_zanpath_click", "desktop-qr-barcode-bulk-label-studio");
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
